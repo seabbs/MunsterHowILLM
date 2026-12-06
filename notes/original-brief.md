@@ -39,7 +39,7 @@ The audience are epidemiologists and modellers starting to use generative AI.
 > Key as ever is to use some kind of structured workflow and other AI constraints.
 >
 > What does it mean to work with an ECR in these very LLM-driven workflows?
-> Working with Charlotte Bolt, PhD student, main role has been reviewing text, flagging inconsistencies, parts that are hard to understand etc.
+> Working with Charlotte Holt, PhD student, main role has been reviewing text, flagging inconsistencies, parts that are hard to understand etc.
 > In the past would have implemented areas etc. but that is now really something for a machine guided by someone with more domain expertise, at least to be efficient.
 > Hard to make sure [the work] pauses to take advice.
 > Very helpful for spotting issues, lots of contributions at the ideas level, ideas are what is important.
@@ -66,8 +66,9 @@ The HPRU deck is talk one, unchanged apart from who, date and venue; its talk pl
 ## Decisions taken for the first draft
 
 - Sole author Sam Abbott. Reused HPRU slides keep their content; credit "builds on a talk with Sebastian Funk" on the thank-you slide.
-- Email is not claimed as a use. Everyday work is shown through the skills Sam actually uses (meeting minutes, literature search, paper summaries, GitHub dashboard, weekly planning, news summaries, first-draft prose from bullets). Flag in the draft if email use needs Sam's confirmation.
-- Charlotte Bolt is named, without a photo. They/them pronouns unless Sam says otherwise.
+- No everyday-work slides. Sam does not really use agents for everyday tasks such as email, and it is not interesting enough for the talk.
+- No extra material on cost, data access or accountability beyond what talk 1 already has.
+- Charlotte Holt (GitHub ch-holt) is named, with her GitHub avatar `figures/charlotte-holt.jpg`. She/her.
 - The maths aside rests on the Leiden Declaration on AI and Mathematics (2 June 2026, IMU-endorsed) and the Fields Medallists' statement (September 2026). mathsandai.org did not resolve; mark it `@placeholder` for Sam to confirm.
 - chronodist has no NEWS.md. Get the "x, y, z" from its README, DESCRIPTION, R/ code, commit log and issues; mark anything inferred for Sam to confirm.
 

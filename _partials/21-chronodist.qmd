@@ -1,3 +1,134 @@
-## TODO 21-chronodist
+## Ideas we talked about but had no time to try
 
-Placeholder.
+:::: {.columns}
+::: {.column width="42%"}
+::::: {.stack-grid}
+:::: {.cbox .teal}
+**What chronofix is**
+
+- An R package by Ed Knock and Rebecca Nash at Imperial
+- Corrects wrong and missing dates in outbreak line lists and estimates
+  the delays between events
+::::
+:::: {.cbox .slate}
+**What we talked about**
+
+- Sum out the true dates rather than sample them
+- Build it on epidist. Every delay could then take a regression formula
+- Correct for events that have not happened yet during an outbreak
+::::
+:::: {.cbox .brick}
+**The problem**
+
+- Capacity and other constraints, so none of it was explored
+::::
+:::::
+<!-- CHECK: "we talked about" is Sam's account of conversations with the
+chronofix authors. Confirm these three are the ideas discussed. -->
+:::
+::: {.column width="58%"}
+![](figures/chronodist-vs-chronofix.png){width="100%"
+fig-alt="Two panels compare one person's onset and hospital admission.
+In chronofix the true times are continuous and sampled, the prior on
+onset dates is flat, and every event is assumed to have happened. In
+chronodist every whole day is weighted and summed out, the prior on onset
+dates is a smooth curve estimated with the delays, and a later event is
+either missing or has not happened yet."}
+
+::: {.attribution}
+Knock and Nash 2026,
+[chronofix](https://github.com/epic-ic/chronofix), R package v0.0.20 ·
+Howes, Park and Abbott 2026,
+[epidist](https://epidist.epinowcast.org/) ·
+Figure from
+[chronodist and chronofix](https://samabbott.co.uk/chronodist/articles/chronofix.html)
+:::
+:::
+::::
+
+## Built over a weekend whilst I was at the allotment
+
+:::: {.columns}
+::: {.column width="40%"}
+::::: {.stack-grid}
+:::: {.cbox .teal}
+**What agents built**
+
+- chronodist, an R package fitted through epidist and Stan
+- All three ideas were in the first model, on Friday afternoon
+- The rest of the weekend went on checking it, speed and documentation
+::::
+:::: {.cbox .slate}
+**What it adds**
+
+- A smooth prior on onset dates. Less bias when cases grow or fall
+- Articles comparing it with chronofix, on Ebola and in real time
+::::
+:::: {.cbox .brick}
+**By Sunday night**
+
+- 117 merged pull requests, from Friday 16:37 to Sunday 22:05
+- 204 tests, and about 4,800 lines of R and 2,600 of Stan
+::::
+:::::
+<!-- CHECK: "whilst I was at the allotment" is from Sam's brief. Merges
+also ran overnight (agents working unattended). Confirm framing. -->
+:::
+::: {.column width="60%"}
+![](figures/chronodist-weekend.png){width="100%"
+fig-alt="Merged chronodist pull requests over time from Friday 4 December
+2026 at 16:00 to midnight on Sunday, with nights shaded. The count rises
+in steps to 117. Marked points are the first model, with all three ideas,
+on Friday afternoon, the comparison with chronofix on Ebola on Friday
+evening, speed measured against chronofix and the smooth prior on onset
+dates on Saturday, and real-time fits checked against final data on
+Sunday morning."}
+
+::: {.attribution}
+[seabbs/chronodist](https://github.com/seabbs/chronodist), main at
+`b527a21`, and GitHub API, 6 December 2026 · Pull requests opened by
+seabbs-bot, UK time
+:::
+:::
+::::
+
+## Is it any good?
+
+:::: {.columns}
+::: {.column width="42%"}
+::::: {.stack-grid}
+:::: {.cbox .teal}
+**What we checked**
+
+- Fitted alongside chronofix on the West African Ebola line list
+- The three fits agree on most delays
+- 2 to 9 times the effective samples per second of chronofix with the
+  defaults, and 37 to 243 times set up like chronofix
+::::
+:::: {.cbox .brick}
+**Where chronofix does better**
+
+- Continuous time, so no daily approximation in a chain of delays
+- Easier to write down and to extend
+::::
+:::::
+<!-- CHECK: has chronodist been shared with Ed Knock and Rebecca Nash?
+If so, say so here; if not, consider saying it will be before release. -->
+:::
+::: {.column width="58%"}
+![](figures/chronodist-ebola-scaling.png){width="100%"
+fig-alt="Two panels against cases in the line list, 250, 500 and 1000.
+Left, minimum bulk effective samples per second on a log scale. chronodist
+set up like chronofix is highest at about 40 to 85, chronodist with its
+defaults is between 1 and 6, and chronofix is lowest at about 0.3 to 1.4.
+Right, run time in seconds. chronodist set up like chronofix takes about
+15 to 30 seconds, while the other two take from about 130 to 1,500
+seconds."}
+
+::: {.attribution}
+Garske et al. 2017 line list, prepared as in
+[chronofix-analysis](https://github.com/epic-ic/chronofix-analysis) ·
+[Ebola: comparing chronodist with chronofix](https://samabbott.co.uk/chronodist/articles/ebola.html)
+:::
+:::
+::::

@@ -1,3 +1,19 @@
-## TODO 40-plan
+## Talk plan
 
-Placeholder.
+:::: {.columns}
+::: {.column width="68%"}
+- An aside on AI in mathematics
+- Back to the main themes
+- Summary
+:::
+::: {.column width="32%"}
+![](figures/qr-talk.png){width="58%" fig-alt="QR code to the talk page"}
+
+::: {.attribution}
+[samabbott.co.uk/MunsterHowILLM][talk]
+
+Institute of Epidemiology and Social Medicine and IMMIDD, University of
+Münster.
+:::
+:::
+::::

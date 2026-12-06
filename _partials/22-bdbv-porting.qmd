@@ -1,3 +1,151 @@
-## TODO 22-bdbv-porting
+## A new hub target our model could not meet
 
-Placeholder.
+<!-- CHECK: Sam's story is "back from holiday, blindsided that there was
+going to be a hub". The hub repo was created 11 June 2026 and our Julia
+joint model submitted to its first round as epiforecasts-renewal from
+13 June to 12 October. The new target came with the nowcasting round
+(README 19 October). Slide frames it as the new round; confirm. -->
+
+:::: {.columns}
+::: {.column width="40%"}
+::::: {.stack-grid}
+:::: {.cbox .teal}
+**What changed**
+
+- In October the BDBV Modeling Hub opened a nowcasting round
+- Weekly confirmed cases by week of symptom onset, for provinces and
+  health zones
+- Missing onsets are imputed by a simple method that is likely biased
+::::
+:::: {.cbox .slate}
+**Our model**
+
+- [BVDOutbreakSize](#/estimating-the-size-of-the-2026-bundibugyo-virus-outbreak),
+  from talk 1, had no way to match that target
+::::
+:::: {.cbox .brick}
+**The choice**
+
+- Adapt the Julia model, or test whether porting between languages is
+  now cheap
+::::
+:::::
+:::
+::: {.column width="60%"}
+![](figures/bdbv-porting-timeline.png){width="100%"
+fig-alt="A timeline with evenly spaced events. 19 October, the hub opens
+a nowcasting round. 26 October, we ask the hub about imputation.
+27 October, first commit and the PyRenew model. 28 October, epinowcast
+delays and the baselinenowcast port. 2 November, baselinenowcast in JAX.
+3 November, our first two submissions."}
+
+::: {.attribution}
+[BDBV Modeling Hub](https://github.com/InsightNet-US/BDBV-Modeling-Hub),
+README and commit history ·
+[issue #61](https://github.com/InsightNet-US/BDBV-Modeling-Hub/issues/61) ·
+[bdbv-hub-modelling](https://github.com/seabbs/bdbv-hub-modelling) git log,
+read 6 December 2026
+:::
+:::
+::::
+
+## Porting everything into CDC's PyRenew
+
+<!-- CHECK: "something like our Julia model" is Sam's wording. The first
+PyRenew code came in as "Sync the PyRenew model code from the prototype"
+(27 October); where the prototype lived is not in this repo. -->
+
+:::: {.columns}
+::: {.column width="40%"}
+::::: {.stack-grid}
+:::: {.cbox .teal}
+**The idea**
+
+- PyRenew is CDC's Python package for renewal models
+- An institute could keep one code base and port in any method it wants
+::::
+:::: {.cbox .slate}
+**What we ported**
+
+- Something like our Julia model
+- Reporting delays from our epinowcast Stan package, for more believable
+  delays
+::::
+:::: {.cbox .brick}
+**How we checked**
+
+- The delay and baseline ports are tested against the original
+  packages, run in R
+::::
+:::::
+:::
+::: {.column width="60%"}
+![](figures/bdbv-porting-ports.png){width="100%"
+fig-alt="Three coloured source boxes point into a PyRenew box labelled
+Python and JAX. BVDOutbreakSize in Julia and Turing.jl becomes the
+renewal model, something like it rather than line by line. epinowcast
+delays in R and Stan become the reporting delays, checked live against
+epinowcast in R. baselinenowcast in R becomes the baseline nowcast,
+checked against R fixtures."}
+
+::: {.attribution}
+[PyRenew](https://github.com/CDCgov/PyRenew) ·
+[epinowcast](https://package.epinowcast.org) ·
+[bdbv-hub-modelling](https://github.com/seabbs/bdbv-hub-modelling),
+`packages/nowcastrenewal` and `packages/nowcastbaselines`
+:::
+:::
+::::
+
+## The hub had no nowcast baseline, so we ported one
+
+<!-- CHECK: which model drew docs/assets/example-submission-nowcast.png
+(copied as figures/bdbv-porting-submission.png). Alt text says "a
+submission" only. -->
+
+:::: {.columns}
+::: {.column width="40%"}
+::::: {.stack-grid}
+:::: {.cbox .teal}
+**The gap**
+
+- The hub baseline is a random walk with no correction for reporting
+  delays
+- Our recent paper argues nowcasts need a baseline that handles delays
+::::
+:::: {.cbox .slate}
+**The port**
+
+- One language for the project, so baselinenowcast moved from R to
+  Python and JAX
+- Adapted for small counts, zeros and data released more than a day
+  apart
+::::
+:::: {.cbox .brick}
+**What we would not use**
+
+- We also submit $R_t$, the reproduction number, and recommend nobody
+  uses it
+::::
+:::::
+:::
+::: {.column width="60%"}
+![](figures/bdbv-porting-submission.png){width="100%"
+fig-alt="Four panels of confirmed cases by week of symptom onset for the
+DRC, Ituri, Nord Kivu and one Nord Kivu health zone, data to 1 November
+and reference date 7 November 2026. Bars split known and imputed onsets,
+with the last three weeks still being reported. A blue median line and
+shaded intervals with sample trajectories run from October to the end of
+November."}
+
+::: {.attribution}
+Johnson et al. 2025, [Baseline nowcasting methods for handling delays in
+epidemiological data](https://doi.org/10.12688/wellcomeopenres.25027.2),
+Wellcome Open Research ·
+[BDBVHub-baseline](https://github.com/InsightNet-US/BDBV-Modeling-Hub/blob/main/model-metadata/BDBVHub-baseline.yml)
+metadata ·
+[bdbv-hub-modelling](https://samabbott.co.uk/bdbv-hub-modelling/),
+example submission
+:::
+:::
+::::

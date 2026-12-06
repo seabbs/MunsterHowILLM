@@ -42,12 +42,16 @@ times = [start] + [t for t, _ in merged]
 counts = [0] + list(range(1, len(merged) + 1))
 at = {n: (t, i + 1) for i, (t, n) in enumerate(merged)}
 
-# Pull requests that carry the three ideas, and the chronofix comparison.
+# The first commit (0b23963, 16:37 on Friday) already summed out the true
+# dates, fitted through epidist and corrected for right truncation. The
+# notes mark what came after it.
+at[0] = (datetime(2026, 12, 4, 16, 37, tzinfo=utc), 0)
 notes = [
-    (25, "Compared with\nchronofix on Ebola", (-10, 34)),
-    (64, "Summed-out\nlikelihood", (-70, 30)),
-    (71, "Real-time\ntruncation", (16, -22)),
-    (241, "Delay family\nhanded to epidist", (-150, 10)),
+    (0, "First model:\nall three ideas", (8, 62)),
+    (25, "Compared with\nchronofix on Ebola", (-10, 112)),
+    (74, "Speed measured\nagainst chronofix", (-10, 115)),
+    (89, "Smooth prior on\nonset dates", (20, -30)),
+    (183, "Real-time fits checked\nagainst final data", (15, -45)),
 ]
 
 teal, slate, brick = "#1f6f8b", "#4a5899", "#b5432f"
