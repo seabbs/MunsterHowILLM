@@ -107,15 +107,32 @@ seabbs-bot, UK time
 - 2 to 9 times the effective samples per second of chronofix with the
   defaults, and 37 to 243 times set up like chronofix
 ::::
-:::: {.cbox .brick}
+:::: {.cbox .slate}
 **Where chronofix does better**
 
 - Continuous time, so no daily approximation in a chain of delays
 - Easier to write down and to extend
 ::::
+:::: {.cbox .brick}
+**What went wrong**
+
+- A likelihood bug dropped true dates far from the records. The error
+  rate came out too low until Saturday night
+- The docs claimed more than any article showed. Those claims were cut
+- My review changed how the Ebola comparison is framed
+::::
 :::::
 <!-- CHECK: has chronodist been shared with Ed Knock and Rebecca Nash?
 If so, say so here; if not, consider saying it will be before release. -->
+<!-- CHECK: bug is seabbs/chronodist#149, fixed in #158 (Sat 23:13).
+An agent filed #149; confirm whether Sam prompted the check. Claims cut
+in #265 (onset prior and delay bias in real time) and #270 ("strictly
+more general" than epidist). Sam's review is #266. -->
+<!-- CHECK: #266 says the Ebola articles wait on #258 and #260 before a
+re-knit. The scaling figure and the 2-9x and 37-243x numbers are from
+main at b527a21 and may change after it. -->
+<!-- CHECK: three boxes may crowd the column; cut "Where chronofix does
+better" to one bullet if so. -->
 :::
 ::: {.column width="58%"}
 ![](figures/chronodist-ebola-scaling.png){width="100%"
@@ -130,7 +147,10 @@ seconds."}
 ::: {.attribution}
 Garske et al. 2017 line list, prepared as in
 [chronofix-analysis](https://github.com/epic-ic/chronofix-analysis) ·
-[Ebola: comparing chronodist with chronofix](https://samabbott.co.uk/chronodist/articles/ebola.html)
+[Ebola: comparing chronodist with chronofix](https://samabbott.co.uk/chronodist/articles/ebola.html) ·
+chronodist [#149](https://github.com/seabbs/chronodist/issues/149),
+[#265](https://github.com/seabbs/chronodist/pull/265) and
+[#266](https://github.com/seabbs/chronodist/pull/266)
 :::
 :::
 ::::
