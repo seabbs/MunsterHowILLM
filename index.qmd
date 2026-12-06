@@ -1,8 +1,8 @@
 ---
 title: "How I am LLM"
 subtitle: >-
-  Four short talks on AI agents in research. Institute of Epidemiology and
-  Social Medicine and IMMIDD, University of Münster
+  Institute of Epidemiology and Social Medicine and IMMIDD, University of
+  Münster
 description: >-
   How I use generative AI and coding agents in infectious disease
   modelling. What works, what does not, how I set it up, and where to
