@@ -48,7 +48,8 @@ and how, then let agents build one solution we all use and review
 ::: {.column width="50%"}
 - Agents are now the core work loop. Our part is ideas and review
 - So share both. Discuss ideas together, and review agent work together
-- Agents make copies cheap. Agreeing what to build is still slow
+- Work alone, and other groups' agents will rebuild your work inside
+  their own projects
 - Shared low-level tools, with custom high-level interfaces on top
 :::
 ::::
