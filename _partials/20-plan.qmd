@@ -5,7 +5,8 @@
 - Building chronodist over a weekend
 - Porting models between languages for an outbreak forecasting hub
 - Fine-tuning a foundation model for nowcasting
-- EpiAware, a set of small packages with one standard
+- EpiAware, a set of small packages with one standard, and
+  ComposableRecurrences, built on a holiday
 - Summary
 :::
 ::: {.column width="32%"}

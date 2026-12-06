@@ -14,12 +14,12 @@ from Julia, Stan and R
 around a fine-tuned model
 ::::
 :::: {.sitem .grey}
-[📐]{.emoji} **Shared standards.** EpiAware's agent instructions link to
-docs written for people
+[🚄]{.emoji} **Design, then a target.** ComposableRecurrences was built
+against a speed target from my phone
 ::::
 :::: {.sitem .teal}
-[🐛]{.emoji} **What still needed a person.** Every project had bugs and
-overclaims that review caught
+[🧭]{.emoji} **Steering matters.** My steers gave the big speed-ups and
+the calls on what not to do
 ::::
 :::: {.sitem .brick}
 [💸]{.emoji} **No direct funding.** Three of these are live side projects.
