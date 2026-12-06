@@ -158,61 +158,58 @@ LSHTM · [epiforecasts.io](https://epiforecasts.io) ·
 :::
 ::::
 
-## How these slides were built {visibility="hidden"}
+## How these slides were built
 
 :::: {.columns}
 ::: {.column width="40%"}
 ::::: {.stat-grid}
 :::: {.stat .brick}
-[~2 h]{.stat-num}
-[of my attention, around a swim, a dog walk, a meeting and other
-projects]{.stat-label}
+[~1.5 h]{.stat-num}
+[from my first message to my last]{.stat-label}
 ::::
 :::: {.stat .brick}
-[183]{.stat-num}
+[26]{.stat-num}
 [messages from me, mostly one-line steers]{.stat-label}
 ::::
 :::: {.stat .slate}
-[~800]{.stat-num}
-[tool calls by one agent and four subagents]{.stat-label}
+[~570]{.stat-num}
+[tool calls by one agent and 17 subagents]{.stat-label}
 ::::
 :::: {.stat .teal}
-[90]{.stat-num}
-[commits, each one rendered and checked]{.stat-label}
+[30]{.stat-num}
+[commits]{.stat-label}
 ::::
 :::: {.stat .grey}
-[~$60]{.stat-num}
-[at API prices, mostly re-reading the cached context]{.stat-label}
+[~$30]{.stat-num}
+[at API prices]{.stat-label}
 ::::
 :::: {.stat .grey}
-[16]{.stat-num}
-[slides, against a brief of at most 13]{.stat-label}
+[52]{.stat-num}
+[slides in four short talks]{.stat-label}
 ::::
 :::::
 :::
 ::: {.column width="60%"}
-![](figures/agents-build-timeline.png){width="100%"
-fig-alt="Cumulative commits through 2 November 2026, rising in bursts from
-13:00 to 19:30 UTC to 90, with flat stretches. Beneath, ticks mark the 183
-messages I sent, clustered in the same bursts."}
+![](figures/build-timeline.png){width="100%"
+fig-alt="Cumulative commits through the evening of 6 December 2026, rising
+from 22:15 to 22:50 UTC to 30. Beneath, ticks mark the 26 messages I sent,
+two early on and the rest in bursts alongside the commits."}
 
 ::: {.steers}
-"Right, can we make the title slide a bit more fun?" ·
-"Hmm, the emojis look kind of budget" · "Cut." ·
-"Does the Merge and refit box still make sense?"
+"Make the first draft please use subagents" · "No, don't shorten" ·
+"Cut this from title" ·
+"I don't think we really need the maths and AI stuff, right?"
 :::
 
 ::: {.attribution}
 Claude Code with Claude Opus 5.5, one session. Counts from the session
-logs and git. Every steer is on the [prompts page][prompts]. Watch the
-[video][video]
+logs and git.
 :::
 :::
 ::::
 
 [talk]: https://samabbott.co.uk/MunsterHowILLM/
 [prompts]: https://samabbott.co.uk/MunsterHowILLM/prompts.html
-[video]: https://samabbott.co.uk/MunsterHowILLM/video.html
 [workflow]: https://samabbott.co.uk/a-workflow-for-infectious-disease-modelling/
 [wf]: https://samabbott.co.uk/a-workflow-for-infectious-disease-modelling/
 [bvd-repo]: https://github.com/epiforecasts/BVDOutbreakSize
