@@ -84,7 +84,7 @@ The HPRU deck is talk one, unchanged apart from who, date and venue; its talk pl
 | | EpiAware: package tools and an org of agent-built packages, the structured workflow | `_partials/24-epiaware.qmd` | ~4 |
 | | Summary | `_partials/29-summary.qmd` | |
 | 3. How I work with agents | Plan slide | `_partials/30-plan.qmd` | |
-| | Setup, agents, prompting, everyday work | `_partials/31-how-i-work.qmd` | ~8 |
+| | Setup, agents and prompting, in detail | `_partials/31-how-i-work.qmd` | ~8 |
 | | Working with an early career researcher | `_partials/32-ecr.qmd` | ~3 |
 | | Summary | `_partials/39-summary.qmd` | |
 | 4. The bigger picture | Plan slide | `_partials/40-plan.qmd` | |
@@ -100,7 +100,7 @@ Later steer on the fourth example:
 > The structured workflow stuff, next bit is EpiAwarePackageTools and EpiAware org work, that is I think the 4th example.
 
 So the structured workflow and agent constraints point is carried by the EpiAware example in talk 2, not by talk 3.
-Talk 3 covers seabbs-bot, seabbs-review-bot, skills, hooks, prompting and everyday work, and links back to EpiAware rather than repeating it.
+Talk 3 covers seabbs-bot, seabbs-review-bot, skills, hooks and prompting, and links back to EpiAware rather than repeating it.
 
 Later steers:
 

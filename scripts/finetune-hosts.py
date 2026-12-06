@@ -57,7 +57,7 @@ hosts = [
     (3.15, TEAL, "Workstation (archie)",
      ["NVIDIA RTX 2070 (CUDA)", "fp16 mixed precision"]),
     (1.0, SLATE, "LSHTM cluster",
-     ["Slurm, 2 x NVIDIA A40 (48 GB)", "bf16 mixed precision"]),
+     ["Slurm, 2 x NVIDIA A40", "bf16 mixed precision"]),
 ]
 for y, colour, title, lines in hosts:
     box(ax, 5.05, y, 3.95, 1.6, colour, title, lines)

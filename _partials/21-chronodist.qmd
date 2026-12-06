@@ -14,13 +14,14 @@
 **What we talked about**
 
 - Sum out the true dates rather than sample them
-- Build it on epidist. Every delay could then take a regression formula
+- Build it on epidist, our package for estimating delays
+- Every delay could then take a regression formula
 - Correct for events that have not happened yet during an outbreak
 ::::
 :::: {.cbox .brick}
 **The problem**
 
-- Capacity and other constraints, so none of it was explored
+- Nobody had the capacity to explore them
 ::::
 :::::
 <!-- CHECK: "we talked about" is Sam's account of conversations with the
@@ -67,7 +68,8 @@ Figure from
 :::: {.cbox .brick}
 **By Sunday night**
 
-- 117 merged pull requests, from Friday 16:37 to Sunday 22:05
+- 117 merged pull requests between the first commit, Friday 16:37,
+  and Sunday 22:05
 - 204 tests, and about 4,800 lines of R and 2,600 of Stan
 ::::
 :::::

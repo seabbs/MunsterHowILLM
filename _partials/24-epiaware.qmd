@@ -1,3 +1,167 @@
-## TODO 24-epiaware
+## EpiAware: many small packages that compose
 
-Placeholder.
+:::: {.columns}
+::: {.column width="40%"}
+::::: {.stack-grid}
+:::: {.cbox .teal}
+**What it is**
+
+- A Julia ecosystem for infectious disease modelling, built from small
+  parts
+- Delays, censoring, reparameterisation and scoring each get their own
+  package
+- You assemble the model you need
+::::
+:::: {.cbox .slate}
+**Why agents**
+
+- Twelve packages is too many for one person to maintain by hand
+- Agents write most of the code, and I set the design
+::::
+:::::
+:::
+::: {.column width="60%"}
+![](figures/epiaware-approaches.png){width="100%"
+fig-alt="The approaches section of epiaware.org. Two cards, composed
+distributions and composable Turing models, each with a short
+description and a read the approach link, above the line more approaches
+may join these as the ecosystem grows."}
+
+::: {.attribution}
+[epiaware.org/approaches](https://epiaware.org/approaches/), copied from
+`AIandIDVUB/figures/exchange-epiaware-approaches.png` ·
+[github.com/EpiAware](https://github.com/EpiAware), 6 December 2026
+:::
+:::
+::::
+
+<!-- CHECK: "Twelve packages" counts the org's Julia repos with code on
+GitHub, 6 Dec 2026 (EpiAwarePackageTools and EpiAwareADTools included;
+GenerationTime.jl and ReproductionNumber.jl are empty or private and
+left out). -->
+<!-- CHECK: "Agents write most of the code, and I set the design" is my
+gloss; confirm Sam is happy with it. -->
+
+## One package holds the standard
+
+:::: {.columns}
+::: {.column width="40%"}
+::::: {.stack-grid}
+:::: {.cbox .teal}
+**EpiAwarePackageTools**
+
+- One call sets up CI, docs, tests and quality checks in a new package
+- A weekly job opens a pull request in each package when it has drifted
+- A pull request is a proposed change, reviewed before it is merged
+::::
+:::: {.cbox .slate}
+**Written standards**
+
+- 22 rules, each with what enforces it
+- Tests catch some. A reviewer must catch the rest
+::::
+:::: {.cbox .brick}
+**Checks on each change**
+
+- Tests, automatic differentiation, type and format checks, and a docs
+  build, then review
+::::
+:::::
+:::
+::: {.column width="60%"}
+![](figures/epiaware-org.png){width="100%"
+fig-alt="On the left a teal box, EpiAwarePackageTools, holding
+templates for CI, docs and tests, 22 written standards, shared quality
+and AD checks, and agent files that point to the docs. Arrows labelled
+scaffold once and weekly sync opens a PR run to ten package boxes,
+from ComposedDistributions.jl to EpiAwareADTools.jl. A grey arrow
+labelled fixes go back into the kit runs back. Below, on each change, an
+agent opens a pull request, then tests, AD, JET, format and docs build,
+then a review agent, then a person reviews and merges."}
+
+::: {.attribution}
+[EpiAwarePackageTools.jl](https://github.com/EpiAware/EpiAwarePackageTools.jl)
+· [Package standards](https://epiawarepackagetools.epiaware.org/stable/reference/standards)
+· [Template sync](https://epiawarepackagetools.epiaware.org/stable/explanation/infrastructure)
+:::
+:::
+::::
+
+<!-- CHECK: ten packages list the kit in test/Project.toml in local
+clones. CensoredDistributions.jl does not on GitHub main (6 Dec 2026),
+though the kit README says every org package adopts it. -->
+<!-- CHECK: "fixes go back into the kit" in the figure is inferred from
+the kit's self-drift workflow and how it is used; confirm. -->
+
+## The agent files point at the standard
+
+:::: {.columns}
+::: {.column width="40%"}
+- Each package has an `AGENTS.md`, read by agents before they work
+- It holds links only. The standards live in the docs
+- So the rules cannot drift between packages
+- The same text is written into each package by the kit
+:::
+::: {.column width="60%"}
+```markdown
+# {{PACKAGE}}
+
+Standards and how-to live in the docs, not here.
+
+- [Ecosystem design](https://epiaware.org/approaches/)
+- [Package standards](…/reference/standards)
+- [Test infrastructure](…/explanation/test-infrastructure)
+- [Infrastructure and template sync](…/explanation/infrastructure)
+- [{{PACKAGE}} documentation](https://{{DOCS_URL}})
+- [EpiAware](https://epiaware.org)
+- [ColPrac](https://github.com/SciML/ColPrac)
+```
+
+::: {.attribution}
+[`templates/AGENTS.md`](https://github.com/EpiAware/EpiAwarePackageTools.jl/blob/main/templates/AGENTS.md),
+EpiAwarePackageTools.jl, 6 December 2026, links shortened
+:::
+:::
+::::
+
+## Most changes come from agents
+
+:::: {.columns}
+::: {.column width="40%"}
+::::: {.stack-grid}
+:::: {.cbox .teal}
+**Who wrote what**
+
+- 1,736 of 2,402 merged pull requests came from my bot account
+- A bot account is a separate GitHub user that my agents work as
+- Each issue and pull request is labelled bot, AI-supported or human
+::::
+:::: {.cbox .brick}
+**Not done yet**
+
+- A fleet of agents for the whole org is designed, but not yet running
+::::
+:::::
+:::
+::: {.column width="60%"}
+![](figures/epiaware-prs.png){width="100%"
+fig-alt="Horizontal bars of merged pull requests across the EpiAware
+org, September 2024 to December 2026. seabbs-bot, my agents, 1,736.
+Dependabot 295. seabbs, me, 222. sbfnk-bot, Seb's agents, 56. GitHub
+Actions 54. Others 25. sbfnk, Seb, 14."}
+
+::: {.attribution}
+GitHub search API, `org:EpiAware is:pr is:merged author:<login>`, read
+6 December 2026 ·
+[authorship labels](https://github.com/EpiAware/EpiAwarePackageTools.jl/blob/main/.github/workflows/authorship-labels.yaml)
+· [EpiAwareAgents](https://github.com/EpiAware/EpiAwareAgents)
+:::
+:::
+::::
+
+<!-- CHECK: counts include the private ComposableProbabilisticIDModels
+repo. First seabbs-bot merge in the org was 28 Jan 2026. "Others" is the
+total minus the named logins. -->
+<!-- CHECK: EpiAwareAgents README says "design phase, nothing here runs
+yet"; last commit 30 Jul 2026 says "make the fleet actually runnable".
+Confirm whether it runs now. -->
