@@ -75,11 +75,6 @@ in talk 1
 What is ours, and what is only not yet automated?
 :::
 
-- Most of the limits I have drawn on agents have moved within a year
-
-<!-- CHECK: how-I-llm says "Every boundary I have drawn in two years has -->
-<!-- moved" and "agents cannot do long-horizon work" lasted about six -->
-<!-- months. Softened here; confirm or restore. -->
 
 ::: {.attribution}
 Adapted from [How I LLM](https://samabbott.co.uk/how-I-llm)
