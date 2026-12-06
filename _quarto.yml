@@ -14,7 +14,7 @@ website:
   repo-url: "https://github.com/seabbs/MunsterHowILLM"
   favicon: figures/sam.jpg
   search: false
-  image: figures/agents-title.png
+  image: figures/munster-title.png
   open-graph: true
   twitter-card: true
   navbar:

@@ -8,7 +8,7 @@ subtitle: >-
 date: 2026-12-07
 date-format: "D MMMM YYYY"
 title-slide-attributes:
-  data-background-image: figures/agents-title.png
+  data-background-image: figures/munster-title.png
   data-background-size: 82%
   data-background-position: 50% 92%
 format:
