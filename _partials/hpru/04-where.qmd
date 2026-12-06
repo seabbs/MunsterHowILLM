@@ -202,7 +202,8 @@ data to 25 October 2026
 :::: {.cbox .slate}
 **What happened**
 
-- Tested on past data, it seemed to beat the CDC's combined forecast
+- Tested on past data, it seemed to beat the combined forecast of the US
+  Centers for Disease Control and Prevention (CDC)
 - Experts found the test had seen data that were corrected later
 - Run live in 2025/26, it came first for flu, COVID-19 and RSV
 ::::
