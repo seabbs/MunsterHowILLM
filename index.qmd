@@ -36,7 +36,7 @@ The first is on AI agents, language models set up to use software tools, in infe
 It covers what they can do, what goes wrong, and how we collaborate when agents write the code.
 The second gives some example LLM-driven projects, from extending a package over a weekend to porting models between languages for an Ebola forecasting hub.
 The third is how I work, with my bot accounts, review bot, skills and prompts.
-The last asks where to start, what is left for us, and what it means that projects like these now happen as unfunded side projects.
+The last asks where to start, and what is left for us.
 :::
 
 :::

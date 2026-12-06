@@ -3,7 +3,6 @@
 :::: {.columns}
 ::: {.column width="68%"}
 - Where to start with agents
-- Side projects without funding
 - What is left for us?
 - Summary
 :::

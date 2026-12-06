@@ -31,32 +31,6 @@
 [A workflow for infectious disease modelling][workflow]
 :::
 
-## Side projects without funding
-
-:::: {.columns}
-::: {.column width="40%"}
-- chronodist, the Ebola hub port and the fine-tuning project are live
-  side projects
-- None would have been possible without heavy use of agents
-:::
-::: {.column width="60%"}
-::::: {.summary-list}
-:::: {.sitem .teal}
-[❓]{.emoji} **Should they be side projects?**
-::::
-:::: {.sitem .slate}
-[🔧]{.emoji} **Who maintains them?**
-::::
-:::: {.sitem .brick}
-[🏷️]{.emoji} **Who gets the credit?**
-::::
-:::: {.sitem .grey}
-[💷]{.emoji} **What does this mean for how research is funded?**
-::::
-:::::
-:::
-::::
-
 ## What is left for us?
 
 :::: {.columns}
