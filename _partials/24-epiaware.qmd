@@ -56,14 +56,14 @@ gloss; confirm Sam is happy with it. -->
 :::: {.cbox .slate}
 **Written standards**
 
-- 22 rules, each with what enforces it
+- 22 rules, written for people, each with what enforces it
 - Tests catch some. A reviewer must catch the rest
 ::::
 :::: {.cbox .brick}
 **Checks on each change**
 
-- Tests, automatic differentiation, type and format checks, and a docs
-  build, then review
+- Tests, type and format checks, and a docs build, then review
+- Useful, but they matter less as the models improve
 ::::
 :::::
 :::
@@ -89,17 +89,20 @@ then a review agent, then a person reviews and merges."}
 <!-- CHECK: ten packages list the kit in test/Project.toml in local
 clones. CensoredDistributions.jl does not on GitHub main (6 Dec 2026),
 though the kit README says every org package adopts it. -->
+<!-- CHECK: framing of AGENTS.md and checks follows Sam's steer of
+6 Dec 2026 (point agents at human docs; constraints matter less as
+models improve). -->
 <!-- CHECK: "fixes go back into the kit" in the figure is inferred from
 the kit's self-drift workflow and how it is used; confirm. -->
 
-## The agent files point at the standard
+## The agent files point at the docs we write for people
 
 :::: {.columns}
 ::: {.column width="40%"}
 - Each package has an `AGENTS.md`, read by agents before they work
-- It holds links only. The standards live in the docs
-- So the rules cannot drift between packages
-- The same text is written into each package by the kit
+- It holds links only, to the docs and conventions we want used
+- It does not try to control the agent
+- The kit writes the same file into each package
 :::
 ::: {.column width="60%"}
 ```markdown
