@@ -14,7 +14,7 @@ review bot read agent output first
 maintains them, and who gets the credit?
 ::::
 :::: {.sitem .grey}
-[❓]{.emoji} **What is left for us.** The question, judging fitness for
-use, and ideas
+[❓]{.emoji} **What is left for us.** Choosing the question, judging whether
+a model is fit for use, and ideas
 ::::
 :::::

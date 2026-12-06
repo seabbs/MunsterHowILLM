@@ -122,8 +122,9 @@ Münster.
 - [A workflow for infectious disease modelling][workflow]
 - [EpiNow2](https://epiforecasts.io/EpiNow2/)
 - [BVDOutbreakSize report](https://epiforecasts.io/BVDOutbreakSize/dev/)
-- [The prompts that built these slides][prompts]
-- [A video of how they were built][video]
+- [chronodist](https://github.com/seabbs/chronodist)
+- [BDBV hub modelling](https://samabbott.co.uk/bdbv-hub-modelling/)
+- [My skills](https://github.com/seabbs/skills)
 :::
 ::: {.column width="34%"}
 ```{=html}

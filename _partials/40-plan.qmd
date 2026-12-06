@@ -2,9 +2,9 @@
 
 :::: {.columns}
 ::: {.column width="68%"}
-- Where I would start
+- Where to start with agents
 - Side projects without funding
-- What is left for us
+- What is left for us?
 - Summary
 :::
 ::: {.column width="32%"}

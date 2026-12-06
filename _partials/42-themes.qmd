@@ -1,8 +1,8 @@
-## Where I would start
+## Where to start with agents
 
 ::::: {.challenge-grid}
 :::: {.cbox .teal}
-[🧰]{.emoji} **Small, verifiable, tedious**
+[🧰]{.emoji} **Small tasks you can check**
 
 - Pulling numbers out of reports and tables
 - Plots, tests and checks around a model you already trust
@@ -11,7 +11,7 @@
 [📐]{.emoji} **Write the rules down**
 
 - A structured workflow for the agent to follow
-- Conventions in a shared agent file and skills
+- Shared instructions and skills for the agent
 ::::
 :::: {.cbox .brick}
 [👀]{.emoji} **Never be the first reviewer**
@@ -28,11 +28,10 @@
 :::::
 
 ::: {.attribution}
-Talk 2 for the examples, talk 3 for the setup ·
 [A workflow for infectious disease modelling][workflow]
 :::
 
-## None of the projects in talk 2 had direct funding
+## Side projects without funding
 
 :::: {.columns}
 ::: {.column width="40%"}
@@ -58,21 +57,19 @@ Talk 2 for the examples, talk 3 for the setup ·
 :::
 ::::
 
-## Pick work agents cannot trivially do
+## What is left for us?
 
 :::: {.columns}
 ::: {.column width="50%"}
-- Choosing the question, and knowing when an answer would change a
-  decision
+- Choosing the question
 - Judging whether a model is fit for its use
-- Spotting output that is plausible but wrong, with plots and domain
-  knowledge
-- Ideas. On the fine-tuning project, Charlotte Holt's main role has been
-  review and ideas
+- Spotting output that looks right but is wrong
+- Ideas and review, Charlotte Holt's main role on the fine-tuning
+  project
 :::
 ::: {.column width="50%"}
 ::: {.callout-important}
-## The big question
+## An open question
 What is ours, and what is only not yet automated?
 :::
 
