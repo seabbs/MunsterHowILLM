@@ -213,41 +213,52 @@ EpiAwarePackageTools.jl, 6 December 2026, links shortened
 :::
 ::::
 
-## Most changes come from agents
+## An agent-driven ecosystem
 
 :::: {.columns}
 ::: {.column width="40%"}
 ::::: {.stack-grid}
 :::: {.cbox .teal}
-**Who wrote what**
+**Who does the work**
 
-- 1,736 of 2,402 merged pull requests came from my bot account
-- A bot account is a separate GitHub user that my agents work as
-- Each issue and pull request is labelled bot, AI-supported or human
+- Agents write nearly all the code
+- 1,736 of 2,402 merged pull requests came from my bot account, the
+  GitHub user my agents work as
+- People set the design, approve changes and bring expertise
 ::::
-:::: {.cbox .brick}
-**What went wrong**
+:::: {.cbox .slate}
+**A twilight factory**
 
-- Agents designed a fleet of agents to look after EpiAware. It is not
-  running yet
-- The design named four repos and R tools that EpiAware does not have
-- Its tests used a fake agent. Three faults with the real one got
-  through
+- Mollick's term for agents that "do the work but reach out to people
+  along the way"
+- In a dark factory nobody needs to "turn the lights on"
 ::::
 :::::
 :::
 ::: {.column width="60%"}
-![](figures/epiaware-prs.png){width="100%"
+:::: {.cbox .grey}
+**What kind of workflow each project is**
+
+- **chronodist**: a twilight factory over a weekend. I steered from
+  issues
+- **BDBV hub porting**: agents as teammates. I made the modelling calls
+- **Fine-tuning**: a twilight factory. I approved the design and said no
+- **ComposableRecurrences**: close to a dark factory once the design was
+  agreed, working to a speed target
+- **EpiAware**: a twilight factory with shared skills and standards
+::::
+
+![](figures/epiaware-prs.png){height="300px" fig-align="center"
 fig-alt="Horizontal bars of merged pull requests across the EpiAware
 org, September 2024 to December 2026. seabbs-bot, my agents, 1,736.
 Dependabot 295. seabbs, me, 222. sbfnk-bot, Seb's agents, 56. GitHub
 Actions 54. Others 25. sbfnk, Seb, 14."}
 
 ::: {.attribution}
+Mollick 2026, [The Organizational AI
+Gap](https://www.oneusefulthing.org/p/the-organizational-ai-gap) ·
 GitHub search API, `org:EpiAware is:pr is:merged author:<login>`, read
-6 December 2026 ·
-[authorship labels](https://github.com/EpiAware/EpiAwarePackageTools.jl/blob/main/.github/workflows/authorship-labels.yaml)
-· [EpiAwareAgents](https://github.com/EpiAware/EpiAwareAgents)
+6 December 2026
 :::
 :::
 ::::
@@ -255,12 +266,9 @@ GitHub search API, `org:EpiAware is:pr is:merged author:<login>`, read
 <!-- CHECK: counts include the private ComposableProbabilisticIDModels
 repo. First seabbs-bot merge in the org was 28 Jan 2026. "Others" is the
 total minus the named logins. -->
-<!-- CHECK: "What went wrong" is from EpiAwareAgents DESIGN.md errata
-box and PAIN-POINTS.md header (verified against the org 30 Jul 2026).
-DESIGN.md was committed by "Claude" on 26 Jul 2026, so "agents designed"
-is inferred from the commit author. The three faults: "the mock adapter
-cannot see any fault in how the real CLI is invoked, three shipped in
-that seam at once". -->
-<!-- CHECK: EpiAwareAgents README says "design phase, nothing here runs
-yet"; last commit 30 Jul 2026 says "make the fleet actually runnable".
-Confirm whether it runs now. -->
+<!-- CHECK: the workflow for each project is a draft from the lead's
+brief, for Sam to confirm. Mollick's four types: dark factory, twilight
+factory, AI as a teammate, and skills and expertise. -->
+<!-- CHECK: "nearly all the code" is Sam's framing; the evidence is the
+bot's 1,736 of 2,402 merged pull requests (72%), and Dependabot adds
+295 more. -->
