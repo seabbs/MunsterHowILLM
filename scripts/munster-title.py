@@ -29,8 +29,7 @@ SLATE = "#4a5899"
 BRICK = "#b5432f"
 GREY = "#8a8f98"
 INK = "#333333"
-BOTS = ["seabbs-bot.jpg", "sbfnk-bot.jpg", "seabbs-review-bot.jpg",
-        "sbfnk-review-bot.png"]
+BOTS = ["seabbs-bot.jpg", "seabbs-review-bot.jpg"]
 W, H = 16, 3.872  # axes units, matching the 2000 by 484 pixel image
 
 
@@ -191,7 +190,7 @@ for i in range(len(pts)):
     for j in range(i + 1, min(i + 3, len(pts))):
         ax.plot(*pts[[i, j]].T, color=SLATE, lw=1.2, alpha=0.45, zorder=1)
 for i, (x, y) in enumerate(pts):
-    avatar(ax, BOTS[i % 4], x, y, 0.46, SLATE, alpha=0.9)
+    avatar(ax, BOTS[(i + i // 2) % 2], x, y, 0.46, SLATE, alpha=0.9)
 for i in (2, 7, 11):
     mx, my = pts[i:i + 2].mean(axis=0)
     ax.add_patch(FancyBboxPatch((mx - 0.17, my - 0.08), 0.34, 0.16,
