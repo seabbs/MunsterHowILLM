@@ -6,7 +6,6 @@
 
 - Pulling numbers out of reports and tables
 - Plots, tests and checks around a model you already trust
-- Summaries of papers and meetings, first drafts from your own bullets
 ::::
 :::: {.cbox .slate}
 [📐]{.emoji} **Write the rules down**
@@ -33,37 +32,31 @@ Talk 2 for the examples, talk 3 for the setup ·
 [A workflow for infectious disease modelling][workflow]
 :::
 
-## Where to be careful
+## None of the projects in talk 2 had direct funding
 
-::::: {.challenge-grid}
-:::: {.cbox .teal}
-[🐛]{.emoji} **Plausible but wrong**
-
-- Errors a person would not make, in more code than you can read
-- Caught by plots and domain knowledge
+:::: {.columns}
+::: {.column width="40%"}
+- chronodist, the Ebola hub port and the fine-tuning project are live
+  side projects
+- None would have been possible without heavy use of agents
+:::
+::: {.column width="60%"}
+::::: {.summary-list}
+:::: {.sitem .teal}
+[❓]{.emoji} **Should they be side projects?**
 ::::
-:::: {.cbox .brick}
-[⚖️]{.emoji} **Who is accountable for a number an agent produced?**
-
-- The named authors
-- Say who drafted it and who answers for it
+:::: {.sitem .slate}
+[🔧]{.emoji} **Who maintains them?**
 ::::
-:::: {.cbox .slate}
-[🎓]{.emoji} **Training**
-
-- What should we train people to do, if agents do the early career tasks?
-- Review, ideas and domain judgement grow in value
+:::: {.sitem .brick}
+[🏷️]{.emoji} **Who gets the credit?**
 ::::
-:::: {.cbox .grey}
-[🔒]{.emoji} **Data and cost**
-
-- Confidential data needs agents that run where the data are
-- Heavily subsidised for now
+:::: {.sitem .grey}
+[💷]{.emoji} **What does this mean for how research is funded?**
 ::::
 :::::
-
-<!-- CHECK: "Review, ideas and domain judgement grow in value" draws on -->
-<!-- the ECR section of talk 3. Confirm it matches what that slide says. -->
+:::
+::::
 
 ## Pick work agents cannot trivially do
 
@@ -72,8 +65,10 @@ Talk 2 for the examples, talk 3 for the setup ·
 - Choosing the question, and knowing when an answer would change a
   decision
 - Judging whether a model is fit for its use
-- Trust with the people who act on the numbers
-- Saying no to an analysis that should not be done
+- Spotting output that is plausible but wrong, with plots and domain
+  knowledge
+- Ideas. On the fine-tuning project, Charlotte Holt's main role has been
+  review and ideas
 :::
 ::: {.column width="50%"}
 ::: {.callout-important}

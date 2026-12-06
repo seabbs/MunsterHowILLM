@@ -2,8 +2,9 @@
 
 :::: {.columns}
 ::: {.column width="68%"}
-- An aside on AI in mathematics
-- Back to the main themes
+- Where I would start
+- Side projects without funding
+- What is left for us
 - Summary
 :::
 ::: {.column width="32%"}

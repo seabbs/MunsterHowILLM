@@ -34,8 +34,8 @@ I was asked how I use generative AI in my day-to-day research, with practical ex
 This is four short talks.
 The first is on AI agents in infectious disease modelling: what they can do, what goes wrong, and how we collaborate when agents write the code.
 The second covers four projects agents made possible, from extending a package over a weekend to porting models between languages for an Ebola forecasting hub.
-The third is how I work: my bot accounts, review bot, skills and prompts, everyday tasks, and working with an early career researcher.
-The last steps back, to what mathematicians have said about AI in their field, and to where I would start and where I would be careful.
+The third is how I work: my bot accounts, review bot, skills and prompts.
+The last comes back to the main themes, and asks what it means that projects like these now happen as unfunded side projects.
 :::
 
 :::
@@ -48,14 +48,12 @@ The last steps back, to what mathematicians have said about AI in their field, a
   What coding agents do and do not do in a research workflow.
 - [AI agents in infectious disease modelling][hpru].
   The HPRU network talk that is talk one here.
-- [Modelling and AI, Brussels 2026][vub].
-  Two talks, a panel and a research exchange on modelling and AI.
 - [A workflow for infectious disease modelling][workflow].
   The workflow the agents are asked to follow.
 - [chronodist][chronodist].
-  The package from talk two.
+  Line list date correction and delay estimation. From talk two.
 - [BDBV hub modelling][bdbv-hub].
-  Our forecasts for the Ebola forecasting hub.
+  Our models for the Ebola forecasting hub, from talk two.
 - [EpiAware][epiaware].
   Composable infectious disease modelling in Julia, with agent tooling.
 - [My skills][skills].
