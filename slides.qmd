@@ -158,7 +158,7 @@ LSHTM · [epiforecasts.io](https://epiforecasts.io) ·
 :::
 ::::
 
-## How these slides were built
+## How these slides were built {visibility="hidden"}
 
 :::: {.columns}
 ::: {.column width="40%"}
