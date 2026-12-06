@@ -41,15 +41,15 @@ projects. Many versions of the same thing
 ::::
 
 :::: {.sitem .teal}
-[🤝]{.emoji} **What we should do.** Get together, agree what work should
-happen and how, then let agents build one solution we all use
+[🤝]{.emoji} **What we should do.** Agree together what work should happen
+and how, then let agents build one solution we all use and review
 ::::
 :::
 ::: {.column width="50%"}
+- Agents are now the core work loop. Our part is ideas and review
+- So share both. Discuss ideas together, and review agent work together
 - Agents make copies cheap. Agreeing what to build is still slow
 - Shared low-level tools, with custom high-level interfaces on top
-- ComposableRecurrences is one attempt, a shared engine for our models
-- Collaboration needs time we used to spend writing code
 :::
 ::::
 

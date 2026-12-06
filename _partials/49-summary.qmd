@@ -10,8 +10,8 @@ written down
 review bot read agent output first
 ::::
 :::: {.sitem .slate}
-[🤝]{.emoji} **One shared solution.** Agree together what to build, then let
-agents build it once
+[🤝]{.emoji} **Collaborate on ideas and review.** Agents are the core work
+loop, so agree together what to build and review it together
 ::::
 :::: {.sitem .grey}
 [❓]{.emoji} **What is left for us.** Choosing the question, judging whether
