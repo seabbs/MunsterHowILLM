@@ -164,27 +164,27 @@ LSHTM · [epiforecasts.io](https://epiforecasts.io) ·
 ::: {.column width="40%"}
 ::::: {.stat-grid}
 :::: {.stat .brick}
-[~1.5 h]{.stat-num}
+[~2 h]{.stat-num}
 [from my first message to my last]{.stat-label}
 ::::
 :::: {.stat .brick}
-[26]{.stat-num}
+[86]{.stat-num}
 [messages from me, mostly one-line steers]{.stat-label}
 ::::
 :::: {.stat .slate}
-[~570]{.stat-num}
-[tool calls by one agent and 17 subagents]{.stat-label}
+[~1,100]{.stat-num}
+[tool calls by one agent and 21 subagents]{.stat-label}
 ::::
 :::: {.stat .teal}
-[30]{.stat-num}
+[66]{.stat-num}
 [commits]{.stat-label}
 ::::
 :::: {.stat .grey}
-[~$30]{.stat-num}
+[~$55]{.stat-num}
 [at API prices]{.stat-label}
 ::::
 :::: {.stat .grey}
-[52]{.stat-num}
+[55]{.stat-num}
 [slides in four short talks]{.stat-label}
 ::::
 :::::
@@ -192,8 +192,8 @@ LSHTM · [epiforecasts.io](https://epiforecasts.io) ·
 ::: {.column width="60%"}
 ![](figures/build-timeline.png){width="100%"
 fig-alt="Cumulative commits through the evening of 6 December 2026, rising
-from 22:15 to 22:50 UTC to 30. Beneath, ticks mark the 26 messages I sent,
-two early on and the rest in bursts alongside the commits."}
+in bursts from 22:15 to 23:20 UTC to 66. Beneath, ticks mark the 86
+messages I sent, in bursts alongside the commits."}
 
 ::: {.steers}
 "Make the first draft please use subagents" · "No, don't shorten" ·
