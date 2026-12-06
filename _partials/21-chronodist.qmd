@@ -106,12 +106,6 @@ seabbs-bot, UK time
 - 2 to 9 times faster than chronofix with default settings
 - 37 to 243 times faster when set up like chronofix
 ::::
-:::: {.cbox .slate}
-**Where chronofix does better**
-
-- It works in continuous time, with no rounding to days
-- Easier to write down and to extend
-::::
 :::: {.cbox .brick}
 **What went wrong**
 
