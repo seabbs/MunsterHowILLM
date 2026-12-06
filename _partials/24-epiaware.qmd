@@ -45,6 +45,74 @@ left out). -->
 <!-- CHECK: "Agents write most of the code, and I set the design" is my
 gloss; confirm Sam is happy with it. -->
 
+## How we used agents to develop ComposableRecurrences
+
+:::: {.columns}
+::: {.column width="40%"}
+::::: {.stack-grid}
+:::: {.cbox .teal}
+**What it is**
+
+- A shared engine for renewal processes and reporting delays
+- Our other packages build their models on it
+::::
+:::: {.cbox .brick}
+**The problem**
+
+- Fitting a model needs its gradient, how the fit changes with each
+  parameter
+- For speed we wrote these by hand. That is slow and easy to get wrong
+::::
+:::: {.cbox .slate}
+**How agents help**
+
+- I set the design and a speed target before a holiday in Japan
+- Agents then worked to the target for three weeks, run from my phone on
+  trains
+- Its gradients now beat our hand-written ones in 18 of 22 models
+::::
+:::::
+:::
+::: {.column width="60%"}
+![](figures/recurrences-japan.png){width="100%"
+fig-alt="A map of Japan with a dashed line along the main rail corridor
+from Sapporo in the north to Nagasaki in the south west. An inset gives
+changes merged each day from 30 September to 28 October 2026, Japan
+time. Weekday bars from 4 to 26 October are teal, for agents running in
+the cloud, at between 2 and 22 changes a day. Weekends have none."}
+
+::: {.attribution}
+[ComposableRecurrences.jl](https://github.com/EpiAware/ComposableRecurrences.jl),
+GitHub API and git log, 6 December 2026 · design and target
+[#16](https://github.com/EpiAware/ComposableRecurrences.jl/issues/16),
+[#54](https://github.com/EpiAware/ComposableRecurrences.jl/issues/54) ·
+[performance page](https://composablerecurrences.epiaware.org/stable/performance/)
+· Natural Earth
+:::
+:::
+::::
+
+<!-- CHECK: trip dates inferred from commits. Commits authored by
+claude.ai/code cloud sessions (962 in all) run 4 to 26 October 2026,
+Japan time, weekdays only; none on 10-11, 17-18 or 24-25 October. 165
+pull requests merged in that window. Confirm the trip dates and whether
+the empty weekends fit the trip. -->
+<!-- CHECK: the route is the main Shinkansen corridor (Hakodate, Sendai,
+Tokyo, Osaka, Hiroshima, Fukuoka), not the stops Sam took. Send the real
+route if it differs. -->
+<!-- CHECK: "design" is the issues opened 30 Sep 2026 in the UK, before
+the cloud sessions start: #16 (a custom adjoint is kept only if it gives
+about 10% or more speed-up), #54 (match or beat a hand-written loop on
+every backend) and #53 (specialisation). No single design document
+found; confirm this is the design Sam means. -->
+<!-- CHECK: "18 of 22" is from benchmark/results/docs.csv (revision
+bbbd9265, Julia 1.13.4, committed 2 Dec 2026): package gradient against
+a hand loop with hand-written Mooncake rules, largest size per example.
+Geometric mean ratio 0.87, from 0.45 (2.2x faster) to 3.2 (slower).
+This is today's state, not the state at the end of the trip. Against
+plain AD the package is 3.7x faster on Mooncake (0.27) and 2.6x on
+Enzyme (0.39), geometric means. -->
+
 ## A shared package of standards and checks
 
 :::: {.columns}
