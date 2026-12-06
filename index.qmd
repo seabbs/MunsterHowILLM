@@ -4,9 +4,8 @@ subtitle: >-
   Institute of Epidemiology and Social Medicine and IMMIDD, University of
   Münster
 description: >-
-  How I use generative AI and coding agents in infectious disease
-  modelling. What works, what does not, how I set it up, and where to
-  start.
+  Four short talks on how I use AI agents in infectious disease modelling
+  research, what works and what does not, and how I set it up.
 page-layout: full
 ---
 
@@ -30,13 +29,14 @@ fitted epidemic curve."}
 ## Abstract
 
 ::: {.abstract}
-I was asked how I use generative AI in my day-to-day research, with practical examples of what works, what does not, and how I set up my workflows.
-This is four short talks.
-The first is on AI agents, language models set up to use software tools, in infectious disease modelling.
-It covers what they can do, what goes wrong, and how we collaborate when agents write the code.
-The second gives some example LLM-driven projects, from extending a package over a weekend to porting models between languages for an Ebola forecasting hub.
-The third is how I work, with my bot accounts, review bot, skills and prompts.
-The last asks where to start, and what is left for us.
+AI agents, the language models behind chatbots like ChatGPT set up to use software tools, can now do many of the tasks we used to give early career researchers.
+Here I give four short talks on how I use them in my research, what works and what does not.
+The first covers what agents can do in infectious disease modelling, what goes wrong, and how we collaborate when agents write the code.
+The second shows some example LLM-driven projects.
+These are a package built over a weekend from ideas we had no time to try, a port of our models into the US Centers for Disease Control and Prevention's PyRenew for an Ebola forecasting hub, a foundation model fine-tuned on simulated outbreaks, and a shared engine for our models built from my phone on trains across Japan.
+In each, the gains came from how I steered the agents, from the design to the speed-ups to saying no.
+The third is how I work in detail, from the setup on every machine and the skills my agents load to the two bots that write and review my code.
+I will finish on where to start, and why we should agree together what to build and review it together now that agents are the core work loop.
 :::
 
 :::
@@ -57,6 +57,8 @@ The last asks where to start, and what is left for us.
   Our models for the Ebola forecasting hub, from talk two.
 - [EpiAware][epiaware].
   Composable infectious disease modelling in Julia, with agent tooling.
+- [ComposableRecurrences.jl][recurrences].
+  The shared engine built on trains across Japan, from talk two.
 - [My skills][skills].
   The skills my agents use.
 
@@ -122,6 +124,7 @@ If you have any ideas, please get in touch at
 [epinow2]: https://epiforecasts.io/EpiNow2/
 [epinowcast]: https://www.epinowcast.org/
 [epiaware]: https://epiaware.org
+[recurrences]: https://github.com/EpiAware/ComposableRecurrences.jl
 [hpru]: https://samabbott.co.uk/HPRUNetworkAgentsandIDM/
 [chronodist]: https://github.com/seabbs/chronodist
 [bdbv-hub]: https://samabbott.co.uk/bdbv-hub-modelling/
