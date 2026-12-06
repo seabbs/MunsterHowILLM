@@ -1,4 +1,4 @@
-## Teaching a foundation model about reporting delays
+## Fine-tuning a time series foundation model on simulated outbreaks
 
 <!-- CHECK: the fine-tuning work first appears in bdbv-hub-modelling on
 13 November 2026 (paper skeleton, Figure 1); the dashboard of
@@ -13,15 +13,15 @@ elsewhere (BDBVHubRenewal?). No start date is given on the slide. -->
 
 - A foundation model is a neural network trained on very many time
   series. It forecasts new ones with no setup
-- Fine-tuning trains it a little further on data from your problem
+- Fine-tuning trains it further on data from your problem
 ::::
 :::: {.cbox .slate}
-**The idea**
+**What we did**
 
 - These models were not trained on reporting delays
-- We simulate outbreaks as they are reported, with epinowcast's
-  reporting model in PyRenew
-- Then fine-tune Chronos-2 on the reporting triangle
+- We simulate outbreaks as they are reported, and fine-tune Chronos-2
+- We tell it which series belong together, such as one place's delays
+- Tested on past German COVID-19 data, and live for Ebola
 ::::
 :::: {.cbox .brick}
 **Where it came from**
@@ -51,72 +51,31 @@ the VUB keynote, September 2026
 :::
 ::::
 
-## Telling the model which series belong together
-
-:::: {.columns}
-::: {.column width="40%"}
-::::: {.stack-grid}
-:::: {.cbox .teal}
-**In Chronos-2**
-
-- Attention lets each series weigh what the others are doing
-- It cannot tell a lag series from another place's count
-::::
-:::: {.cbox .slate}
-**What we added**
-
-- A learned bias for each relation. Delays of one place, a sum and
-  its days, a region and its places
-- LoRA trains a small update to about 1% of the weights
-::::
-:::: {.cbox .brick}
-**How we test it**
-
-- Held-out simulations, the German COVID-19 nowcast hub, and live in
-  the Ebola forecasting hub
-::::
-:::::
-:::
-::: {.column width="60%"}
-![](figures/finetune-attention.png){width="100%"
-fig-alt="Left, a parent place C with children A and B, joined by up and
-down arrows. Middle, a grid of every series against every other,
-coloured by relation, delays within a place, aggregate-of, child to
-parent and parent to child, or no bias. Right, the bias grid is added to
-the attention scores before the softmax, one bias per relation, layer
-and head."}
-
-::: {.attribution}
-Abbott et al., in preparation,
-[bdbv-hub-modelling](https://github.com/seabbs/bdbv-hub-modelling)
-`paper/`, Fig. 1 C · After Woo et al. 2024, Moirai, and Yang et al. 2022,
-TableFormer
-:::
-:::
-::::
-
-## Agents built the machinery around the model
+## What agents built around the model
 
 <!-- CHECK: commit counts are from `git log` on bdbv-hub-modelling,
 27 October to 5 December 2026: 3,267 commits, 2,119 by seabbs-bot and
 954 by "Sam Abbott (bot)". Is the second identity also agent work? -->
+<!-- CHECK: the RTX 2070 is named in workflow/config.yaml without a
+host; the figure puts it on archie. The laptop's role is from
+workflow/README.md (checkpoint scoring on an M4 Max) and
+config/local.env (FORECAST_DEVICE=mps); confirm it also trains. -->
 
 :::: {.columns}
 ::: {.column width="40%"}
 ::::: {.stack-grid}
 :::: {.cbox .teal}
-**A custom dashboard**
+**A dashboard**
 
-- Loss, checkpoint scores and German nowcasts while a run trains
-- Agents on each machine post what they did to a shared log at the
-  bottom
+- Loss, scores and German nowcasts while the model trains
+- Agents on each machine post what they did to a shared log
 ::::
 :::: {.cbox .slate}
-**Adapting the model code**
+**One workflow on three machines**
 
-- Chronos-2's group attention rewritten without its dense mask
-- Training steps sized to fit each GPU's free memory
-- One fix took a step from 2.2 to 1.4 seconds
+- Simulation, training, scoring and the paper's figures in one workflow
+- It runs on a laptop, a workstation and a GPU cluster
+- Agents sized each training step to the GPU's free memory
 ::::
 :::: {.cbox .brick}
 **Scale**
@@ -137,60 +96,11 @@ their scores, and a panel comparing checkpoints on German data."}
 
 ::: {.attribution}
 [bdbv-hub-modelling](https://github.com/seabbs/bdbv-hub-modelling)
-`paper/figures/dashboard-2026-11-16.png` · git log, PRs
+`paper/figures/dashboard-2026-11-16.png`, `workflow/`, git log, PRs
 [#328](https://github.com/seabbs/bdbv-hub-modelling/pull/328),
 [#1476](https://github.com/seabbs/bdbv-hub-modelling/pull/1476),
 [#1472](https://github.com/seabbs/bdbv-hub-modelling/pull/1472),
 read 6 December 2026
-:::
-:::
-::::
-
-## One workflow on three kinds of GPU
-
-<!-- CHECK: the RTX 2070 is named in workflow/config.yaml without a
-host; the figure puts it on archie. The laptop's role is from
-workflow/README.md (checkpoint scoring on an M4 Max) and
-config/local.env (FORECAST_DEVICE=mps); confirm it also trains. -->
-
-:::: {.columns}
-::: {.column width="40%"}
-::::: {.stack-grid}
-:::: {.cbox .teal}
-**Snakemake**
-
-- A workflow tool that reruns only what changed
-- Simulation, fine-tuning, scoring and the paper's figures in one
-  workflow
-::::
-:::: {.cbox .slate}
-**Slurm and GPUs**
-
-- Agents wrote the profile for the cluster's job scheduler
-- Precision is picked from the GPU. On the RTX 2070, fp16 ran 60
-  steps a minute to fp32's 45
-::::
-:::: {.cbox .brick}
-**What kept it on track**
-
-- A structured workflow and tight limits on the agents. More on this
-  with EpiAware
-::::
-:::::
-:::
-::: {.column width="60%"}
-![](figures/finetune-hosts.png){width="100%"
-fig-alt="A Snakemake workflow box listing simulate outbreaks, fine-tune
-with LoRA, score checkpoints, evaluate and paper, and 91 rules. Arrows
-lead to three machines, a laptop with an Apple M4 Max in fp32, the
-archie workstation with an NVIDIA RTX 2070 in fp16, and the LSHTM
-cluster under Slurm with two NVIDIA A40s in bf16. All three feed a
-dashboard of loss, scores and nowcasts."}
-
-::: {.attribution}
-[bdbv-hub-modelling](https://github.com/seabbs/bdbv-hub-modelling)
-`workflow/config.yaml`, `workflow/README.md`, `workflow/rules/`, read
-6 December 2026 · Drawn with `scripts/finetune-hosts.py`
 :::
 :::
 ::::
@@ -207,24 +117,20 @@ simulations later added sustained over-reporting. -->
 ::: {.column width="40%"}
 ::::: {.stack-grid}
 :::: {.cbox .brick}
-**The first cluster run**
+**Running it**
 
-- No git on the nodes, and every job checked git first
-- The trainer asked for 4 GB, was killed, and then held a GPU for
-  about 12 hours doing nothing
-::::
-:::: {.cbox .slate}
-**Training**
-
-- A trainer killed at the wrong moment could not finish without a
-  fix by hand
+- The cluster had no git, and every job checked for it first
+- A training job was killed for memory, then held a GPU idle for
+  about 12 hours
+- A training run stopped at the wrong moment needed a fix by hand
 ::::
 :::: {.cbox .teal}
 **The model**
 
 - Bremen withdrew many early reports in January 2022
 - The fine-tuned model read them as a rise, and got worse with more
-  training. Our simulations almost never over-reported
+  training
+- Our simulations almost never over-reported
 ::::
 :::::
 :::
@@ -241,8 +147,7 @@ and [#1432](https://github.com/seabbs/bdbv-hub-modelling/issues/1432),
 PRs [#1462](https://github.com/seabbs/bdbv-hub-modelling/pull/1462),
 [#1487](https://github.com/seabbs/bdbv-hub-modelling/pull/1487) and
 [#1438](https://github.com/seabbs/bdbv-hub-modelling/pull/1438) ·
-`paper/main.qmd`, read 6 December 2026 · Drawn with
-`scripts/finetune-bremen.py`
+`paper/main.qmd`, read 6 December 2026
 :::
 :::
 ::::
@@ -271,8 +176,6 @@ PRs [#1462](https://github.com/seabbs/bdbv-hub-modelling/pull/1462),
 
 - Making sure the work pauses to take her advice
 - An agent answered her issues directly. I replied "this was rogue"
-- One answer to the training question in
-  [Challenges](#challenges)
 ::::
 :::::
 :::

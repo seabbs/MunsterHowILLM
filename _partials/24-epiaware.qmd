@@ -1,4 +1,4 @@
-## EpiAware: many small packages that compose
+## How we use agents to develop EpiAware
 
 :::: {.columns}
 ::: {.column width="40%"}
@@ -6,16 +6,20 @@
 :::: {.cbox .teal}
 **What it is**
 
-- A Julia ecosystem for infectious disease modelling
+- A set of Julia packages for infectious disease modelling
 - Delays, censoring, reparameterisation and scoring each get their own
   package
-- You assemble the model you need
+- You combine the ones your model needs
 ::::
-:::: {.cbox .slate}
-**Why agents**
+:::: {.cbox .brick}
+**The problem**
 
 - Twelve packages is too many for one person to maintain by hand
-- Agents write most of the code, and I set the design
+::::
+:::: {.cbox .slate}
+**How agents help**
+
+- Agents write most of the code. I set the design
 ::::
 :::::
 :::
@@ -41,7 +45,7 @@ left out). -->
 <!-- CHECK: "Agents write most of the code, and I set the design" is my
 gloss; confirm Sam is happy with it. -->
 
-## One package holds the standard
+## A shared package of standards and checks
 
 :::: {.columns}
 ::: {.column width="40%"}
@@ -49,20 +53,20 @@ gloss; confirm Sam is happy with it. -->
 :::: {.cbox .teal}
 **EpiAwarePackageTools**
 
-- One call sets up CI, docs, tests and quality checks in a new package
-- A weekly job opens a pull request in each package when it has drifted
-- A pull request is a proposed change, reviewed before it is merged
+- One call sets up tests, docs and automatic checks in a new package
+- Each week it opens a pull request, a proposed change, in any package
+  that has drifted
 ::::
 :::: {.cbox .slate}
 **Written standards**
 
-- 22 rules, written for people, each with what enforces it
-- Tests catch some. A reviewer must catch the rest
+- 22 rules written for people
+- Tests catch some. A reviewer catches the rest
 ::::
 :::: {.cbox .brick}
 **Checks on each change**
 
-- Tests, type and format checks, and a docs build, then review
+- Automatic checks, then an agent review, then a person
 - Useful, but they matter less as the models improve
 ::::
 :::::
@@ -95,14 +99,14 @@ models improve). -->
 <!-- CHECK: "fixes go back into the kit" in the figure is inferred from
 the kit's self-drift workflow and how it is used; confirm. -->
 
-## The agent files point at the docs we write for people
+## Agent instructions link to the docs we write for people
 
 :::: {.columns}
 ::: {.column width="40%"}
-- Each package has an `AGENTS.md`, read by agents before they work
-- It holds links only, to the docs and conventions we want used
+- Each package has an `AGENTS.md` file that agents read first
+- It only links to our docs and conventions
 - It does not try to control the agent
-- The kit writes the same file into each package
+- Every package gets the same file
 :::
 ::: {.column width="60%"}
 ```markdown
@@ -141,11 +145,11 @@ EpiAwarePackageTools.jl, 6 December 2026, links shortened
 :::: {.cbox .brick}
 **What went wrong**
 
-- Agents designed a fleet of agents to look after the org. It is not
+- Agents designed a fleet of agents to look after EpiAware. It is not
   running yet
-- The design named four repos and an R toolchain the org does not have
-- Its tests faked the agent tool. Three faults in how the real tool was
-  called got through at once
+- The design named four repos and R tools that EpiAware does not have
+- Its tests used a fake agent. Three faults with the real one got
+  through
 ::::
 :::::
 :::

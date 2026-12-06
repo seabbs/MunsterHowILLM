@@ -10,12 +10,12 @@ conversation into a checked package over a weekend
 from Julia, Stan and R
 ::::
 :::: {.sitem .brick}
-[🧪]{.emoji} **Agents build the machinery.** Dashboards, cluster jobs and
-GPU tuning around a fine-tuned model
+[🧪]{.emoji} **Building the tools.** A dashboard, cluster jobs and GPU tuning
+around a fine-tuned model
 ::::
 :::: {.sitem .grey}
-[📐]{.emoji} **A standard written for people.** EpiAware's agent files
-point at the docs we already write
+[📐]{.emoji} **Shared standards.** EpiAware's agent instructions link to
+docs written for people
 ::::
 :::: {.sitem .teal}
 [🐛]{.emoji} **What still needed a person.** Every project had bugs and
