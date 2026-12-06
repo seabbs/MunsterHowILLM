@@ -122,11 +122,21 @@ submission" only. -->
   apart
 ::::
 :::: {.cbox .brick}
-**What we would not use**
+**What still needed a person**
 
-- We also submit $R_t$, the reproduction number, and recommend nobody
-  uses it
+- The first noise model, a Skellam, drew counts below those already
+  reported. Replaced after five days
+- Small provinces did the same in the renewal model
+- We submit $R_t$, the reproduction number, and recommend nobody uses it
 ::::
+
+<!-- CHECK: Skellam in f33afcb8e (30 Oct), replaced by negative binomial
+additions minus Poisson removals in dadaf912e (3 Nov, co-authored by
+Sam). That it drew below reported counts, and that Sam caught it, is
+from Sam's earlier feedback, not the commit message. Small provinces:
+90f777314 (5 Nov) "Keep the reported count in renewalsp's draws for small
+provinces". Rt line: repo README and seabbs-renewal hub metadata. -->
+
 :::::
 :::
 ::: {.column width="60%"}
@@ -145,7 +155,7 @@ Wellcome Open Research ·
 [BDBVHub-baseline](https://github.com/InsightNet-US/BDBV-Modeling-Hub/blob/main/model-metadata/BDBVHub-baseline.yml)
 metadata ·
 [bdbv-hub-modelling](https://samabbott.co.uk/bdbv-hub-modelling/),
-example submission
+example submission, commits f33afcb, dadaf91 and 90f7773
 :::
 :::
 ::::
