@@ -272,7 +272,7 @@ PRs [#1462](https://github.com/seabbs/bdbv-hub-modelling/pull/1462),
 - Making sure the work pauses to take her advice
 - An agent answered her issues directly. I replied "this was rogue"
 - One answer to the training question in
-  [Challenges](#/challenges)
+  [Challenges](#challenges)
 ::::
 :::::
 :::

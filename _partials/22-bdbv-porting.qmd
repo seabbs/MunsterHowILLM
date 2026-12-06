@@ -20,7 +20,7 @@ joint model submitted to its first round as epiforecasts-renewal from
 :::: {.cbox .slate}
 **Our model**
 
-- [BVDOutbreakSize](#/estimating-the-size-of-the-2026-bundibugyo-virus-outbreak),
+- [BVDOutbreakSize](#estimating-the-size-of-the-2026-bundibugyo-virus-outbreak),
   from talk 1, had no way to match that target
 ::::
 :::: {.cbox .brick}
