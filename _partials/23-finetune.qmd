@@ -24,10 +24,10 @@ elsewhere (BDBVHubRenewal?). No start date is given on the slide. -->
 - Tested on past German COVID-19 data, and live for Ebola
 ::::
 :::: {.cbox .brick}
-**Where it came from**
+**Why we did it**
 
-- "An outbreak-specific foundation model that handles data changing
-  over time is a project I would like to be involved in." September 2026
+- Foundation models were turning up in forecasting hubs
+- Mostly used zero-shot, or fed by improvised nowcasts
 ::::
 :::::
 :::
@@ -45,8 +45,14 @@ forecast stretch."}
 Abbott et al., in preparation, Fine-tuning a time series foundation model
 on synthetic infectious disease surveillance data,
 [bdbv-hub-modelling](https://github.com/seabbs/bdbv-hub-modelling)
-`paper/`, Fig. 1 A and B · Ansari et al. 2025, Chronos-2 · Quote from
-the VUB keynote, September 2026
+`paper/`, Fig. 1 A and B · Ansari et al. 2025, Chronos-2 ·
+Kalahasti et al. 2026 ·
+[FluSight](https://github.com/cdcepi/FluSight-forecast-hub) and
+[RespiCast](https://github.com/european-modelling-hubs/RespiCast-SyndromicIndicators)
+hubs · BDBV Modeling Hub metadata,
+[OHTJHU-BM](https://github.com/InsightNet-US/BDBV-Modeling-Hub/blob/main/model-metadata/OHTJHU-BM.yml)
+and
+[ACCIDDA-insightcast](https://github.com/InsightNet-US/BDBV-Modeling-Hub/blob/main/model-metadata/ACCIDDA-insightcast.yml)
 :::
 :::
 ::::
