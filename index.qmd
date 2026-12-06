@@ -1,0 +1,117 @@
+---
+title: "AI agents in infectious disease modelling"
+subtitle: "Health Analytics and Modelling HPRU network"
+description: >-
+  What infectious disease modelling is and is used for, what an agent is,
+  where agents can be used in modelling, the challenges, and how to
+  collaborate when agents write the code.
+page-layout: full
+---
+
+::: {.session-meta}
+Health Analytics and Modelling HPRU network · 3 November 2026 ·
+15 minutes plus 5 for questions · Sam Abbott and Sebastian Funk
+:::
+
+::: {.title-banner}
+![](figures/agents-title.png){width="100%" fig-alt="Sam talks to seabbs-bot and Seb to
+sbfnk-bot through chat bubbles. The two bots hand work to a crowd of
+agents above, which talk to each other and feed into an SEIR model and its
+fitted epidemic curve."}
+:::
+
+[Slides](slides.qmd){.btn .btn-primary}
+[Prompts](prompts.qmd){.btn .btn-outline-primary}
+[Video](video.qmd){.btn .btn-outline-primary}
+
+:::: {.talk-body}
+::: {.talk-main}
+
+## Abstract
+
+::: {.abstract}
+Infectious disease models are parsimonious representations of what we know about a mechanism, such as transmission, and how we observe it, built to answer a specific question.
+AI agents, the language models behind chatbots like ChatGPT set up to use software tools, can now do many of the tasks we used to give early career researchers.
+In our recent work, including our model of the 2026 Ebola outbreak in the Democratic Republic of the Congo, they have read data, implemented and optimised models, built the checks around them and reviewed code.
+The question is how we use the time this frees.
+Agents also push towards complex code that is hard to review, and make mistakes a person would not, which can be hard to spot.
+Collaborating when agents write the code is hard, and training, cost, equity and access to confidential data are all open questions.
+:::
+
+:::
+
+::: {.talk-side}
+
+## Resources
+
+- [How I LLM][howillm].
+  What coding agents do and do not do in a research workflow.
+- [A workflow for infectious disease modelling][workflow].
+  The workflow the agents are asked to follow.
+- [Prompts](prompts.qmd).
+  The brief and steers that built these slides.
+- [Video of the build](video.qmd).
+  The finished slides beside a replay of how they were made.
+
+:::
+::::
+
+## Other recent work you might like {.section-tight}
+
+::: {.grid .links-row}
+::: {.g-col-12 .g-col-md-4}
+### Recent talks
+
+- [Modelling and AI, Brussels 2026][vub].
+  Two talks, a panel and a research exchange on modelling and AI.
+- [JuliaCon 2026][juliacon].
+  Three talks on composable modelling in Julia.
+- [How to serial interval?][serial].
+  Lorentz Center workshop, Leiden, June 2026.
+:::
+
+::: {.g-col-12 .g-col-md-4}
+### Outbreaks
+
+- [BVDOutbreakSize][bvd].
+  A live joint model of the 2026 DRC outbreak of Ebola disease caused by
+  Bundibugyo virus. [Source][bvd-repo].
+- [Andes virus line list analysis][andv].
+  Joint estimation of the incubation period, transmission timing and
+  $R_t$ for the Epuyén hantavirus outbreak.
+:::
+
+::: {.g-col-12 .g-col-md-4}
+### Software
+
+- [primarycensored][primarycensored].
+  Delay distributions with primary event censoring and truncation.
+- [EpiNow2][epinow2].
+  Real-time $R_t$ estimation, used by public health agencies.
+- [epinowcast][epinowcast].
+  Nowcasting and delay estimation.
+- [EpiAware][epiaware].
+  Composable infectious disease modelling in Julia.
+:::
+:::
+
+## I am looking for a job in Bristol {.section-tight}
+
+I am looking for a job based in Bristol, ideally still focused on
+infectious disease modelling.
+If you have any ideas, please get in touch at
+[contact@samabbott.co.uk](mailto:contact@samabbott.co.uk), or see
+[samabbott.co.uk](https://samabbott.co.uk).
+
+[howillm]: https://samabbott.co.uk/how-I-llm
+[workflow]: https://samabbott.co.uk/a-workflow-for-infectious-disease-modelling/
+[vub]: https://samabbott.co.uk/AIandIDVUB
+[juliacon]: https://samabbott.co.uk/JuliaCon2026
+[serial]: https://samabbott.co.uk/how-to-serial-interval/
+[bvd]: https://epiforecasts.io/BVDOutbreakSize/stable/
+[bvd-repo]: https://github.com/epiforecasts/BVDOutbreakSize
+[andv]: https://epiforecasts.io/andv-linelist-analysis/
+[primarycensored]: https://primarycensored.epinowcast.org/
+[epinow2]: https://epiforecasts.io/EpiNow2/
+[epinowcast]: https://www.epinowcast.org/
+[epiaware]: https://epiaware.org
