@@ -19,7 +19,10 @@ elsewhere (BDBVHubRenewal?). No start date is given on the slide. -->
 **What we did**
 
 - These models were not trained on reporting delays
-- We simulate outbreaks as they are reported, and fine-tune Chronos-2
+- We simulate outbreaks, and how they are reported, with
+  [our PyRenew port](#/porting-our-models-into-cdcs-pyrenew) from
+  the hub
+- We fine-tune Chronos-2 on them
 - We tell it which series belong together, such as one place's delays
 - Tested on past German COVID-19 data, and live for Ebola
 ::::
