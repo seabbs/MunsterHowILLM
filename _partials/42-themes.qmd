@@ -1,3 +1,94 @@
-## TODO 42-themes
+## Where I would start
 
-Placeholder.
+::::: {.challenge-grid}
+:::: {.cbox .teal}
+[🧰]{.emoji} **Small, verifiable, tedious**
+
+- Pulling numbers out of reports and tables
+- Plots, tests and checks around a model you already trust
+- Summaries of papers and meetings, first drafts from your own bullets
+::::
+:::: {.cbox .slate}
+[📐]{.emoji} **Write the rules down**
+
+- A structured workflow for the agent to follow
+- Conventions in a shared agent file and skills
+::::
+:::: {.cbox .brick}
+[👀]{.emoji} **Never be the first reviewer**
+
+- Tests, checks and a review bot read agent output before you do
+- Read as little unedited agent text as you can
+::::
+:::: {.cbox .grey}
+[🌱]{.emoji} **Try what you could not do before**
+
+- The extension you never had time for
+- Porting a model to the language your partners use
+::::
+:::::
+
+::: {.attribution}
+Talk 2 for the examples, talk 3 for the setup ·
+[A workflow for infectious disease modelling][workflow]
+:::
+
+## Where to be careful
+
+::::: {.challenge-grid}
+:::: {.cbox .teal}
+[🐛]{.emoji} **Plausible but wrong**
+
+- Errors a person would not make, in more code than you can read
+- Caught by plots and domain knowledge
+::::
+:::: {.cbox .brick}
+[⚖️]{.emoji} **Who is accountable for a number an agent produced?**
+
+- The named authors
+- Say who drafted it and who answers for it
+::::
+:::: {.cbox .slate}
+[🎓]{.emoji} **Training**
+
+- What should we train people to do, if agents do the early career tasks?
+- Review, ideas and domain judgement grow in value
+::::
+:::: {.cbox .grey}
+[🔒]{.emoji} **Data and cost**
+
+- Confidential data needs agents that run where the data are
+- Heavily subsidised for now
+::::
+:::::
+
+<!-- CHECK: "Review, ideas and domain judgement grow in value" draws on -->
+<!-- the ECR section of talk 3. Confirm it matches what that slide says. -->
+
+## Pick work agents cannot trivially do
+
+:::: {.columns}
+::: {.column width="50%"}
+- Choosing the question, and knowing when an answer would change a
+  decision
+- Judging whether a model is fit for its use
+- Trust with the people who act on the numbers
+- Saying no to an analysis that should not be done
+:::
+::: {.column width="50%"}
+::: {.callout-important}
+## The big question
+What is ours, and what is only not yet automated?
+:::
+
+- Most of the limits I have drawn on agents have moved within a year
+
+<!-- CHECK: how-I-llm says "Every boundary I have drawn in two years has -->
+<!-- moved" and "agents cannot do long-horizon work" lasted about six -->
+<!-- months. Softened here; confirm or restore. -->
+
+::: {.attribution}
+Adapted from [How I LLM](https://samabbott.co.uk/how-I-llm)
+:::
+:::
+::::
