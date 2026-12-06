@@ -109,9 +109,8 @@ config/local.env (FORECAST_DEVICE=mps); confirm it also trains. -->
 ![](figures/finetune-dashboard.png){width="100%" fig-align="center"
 fig-alt="The fine-tuning dashboard on 16 November 2026. A row of status
 tiles, step 2300, 28 steps a minute, next checkpoint, time to finish,
-learning rate and trainer alive. Below, plots of training loss and
-held-out loss by source falling over steps, tables of checkpoints with
-their scores, and a panel comparing checkpoints on German data."}
+learning rate and trainer alive. Below, three plots of training loss
+and held-out loss by source falling over steps."}
 
 ::: {.attribution}
 [bdbv-hub-modelling](https://github.com/seabbs/bdbv-hub-modelling)
