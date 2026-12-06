@@ -102,8 +102,6 @@ Münster.
 
 {{< include _partials/31-how-i-work.qmd >}}
 
-{{< include _partials/32-ecr.qmd >}}
-
 {{< include _partials/39-summary.qmd >}}
 
 # 4. The bigger picture

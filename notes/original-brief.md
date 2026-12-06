@@ -100,3 +100,14 @@ Later steer on the fourth example:
 
 So the structured workflow and agent constraints point is carried by the EpiAware example in talk 2, not by talk 3.
 Talk 3 covers seabbs-bot, seabbs-review-bot, skills, hooks, prompting and everyday work, and links back to EpiAware rather than repeating it.
+
+Later steers:
+
+> Working with early career can be part of the fine-tuning project and its challenges I think?
+> Noting these 3 examples are all live work side projects, no direct funding.
+> Not possible without extensive LLM usage.
+> Should they be?
+
+So the early career researcher slides move into `23-finetune.qmd` and `32-ecr.qmd` leaves the deck.
+The talk 2 summary notes that its projects are unfunded side projects made possible by heavy LLM use, and asks whether they should be.
+Talk 4 picks the question up.
