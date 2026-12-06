@@ -260,20 +260,18 @@ the
   away
 :::
 ::: {.column width="60%"}
-```yaml
-prSections:
-  - title: My & Bot PRs
-    filters: is:open author:@me author:seabbs-bot
-  - title: Needs My Review
-    filters: is:open review-requested:@me
-  # Where the worker is stuck and waiting on you.
-  - title: Bot Asking
-    filters: is:open involves:@me label:needs-seabbs
-```
+![](figures/how-gh-dash.png){width="100%"
+fig-alt="A terminal screenshot of gh-dash, a pull request dashboard.
+Tabs along the top read My and Bot PRs, Needs My Review, Tagged, Bot
+Asking and Involved. The open tab lists pull requests by seabbs-bot in
+chronodist, cfrnow, primarycensored and bdbv-hub-modelling. Each row
+shows the repository, number and title, with comment count, review
+state, check status, lines added and removed, and age."}
 
 ::: {.attribution}
-[dotfiles/gh/dash.yml](https://github.com/seabbs/dotfiles/blob/main/gh/dash.yml),
-excerpt ·
+[gh-dash](https://github.com/dlvhdr/gh-dash), run as seabbs-bot,
+6 December 2026, with
+[dotfiles/gh/dash.yml](https://github.com/seabbs/dotfiles/blob/main/gh/dash.yml) ·
 `scripts/gh-notify.sh` and `scripts/triage.sh` in
 [seabbs/dotfiles](https://github.com/seabbs/dotfiles) · the
 `pr-description` skill
