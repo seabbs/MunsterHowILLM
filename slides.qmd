@@ -2,7 +2,9 @@
 title: "How I am LLM"
 author: "Sam Abbott"
 institute: "London School of Hygiene & Tropical Medicine"
-subtitle: "Four short talks on AI agents in research. Institute of Epidemiology and Social Medicine and IMMIDD, University of Münster"
+subtitle: >-
+  Four short talks on AI agents in research. Institute of Epidemiology
+  and Social Medicine and IMMIDD, University of Münster
 date: 2026-12-07
 date-format: "D MMMM YYYY"
 title-slide-attributes:
