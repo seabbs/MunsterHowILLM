@@ -26,7 +26,7 @@ format:
 :::: {.columns}
 ::: {.column width="68%"}
 1. AI agents in infectious disease modelling
-2. Three projects agents made possible
+2. Four projects agents made possible
 3. How I work with agents
 4. The bigger picture
 :::
@@ -82,7 +82,7 @@ Münster.
 
 {{< include _partials/hpru/08-summary.qmd >}}
 
-# 2. Three projects agents made possible
+# 2. Four projects agents made possible
 
 {{< include _partials/20-plan.qmd >}}
 
@@ -91,6 +91,8 @@ Münster.
 {{< include _partials/22-bdbv-porting.qmd >}}
 
 {{< include _partials/23-finetune.qmd >}}
+
+{{< include _partials/24-epiaware.qmd >}}
 
 {{< include _partials/29-summary.qmd >}}
 

@@ -76,10 +76,11 @@ The HPRU deck is talk one, unchanged apart from who, date and venue; its talk pl
 | Talk | Part | File | Minutes |
 |---|---|---|---|
 | 1. AI agents in infectious disease modelling | HPRU deck, unchanged, with its plan and summary | `_partials/hpru/01`–`08` | ~15 |
-| 2. Three projects agents made possible | Plan slide | `_partials/20-plan.qmd` | |
+| 2. Four projects agents made possible | Plan slide | `_partials/20-plan.qmd` | |
 | | chronodist | `_partials/21-chronodist.qmd` | ~4 |
 | | BDBV hub, porting between languages | `_partials/22-bdbv-porting.qmd` | ~4 |
 | | Fine-tuning a foundation model | `_partials/23-finetune.qmd` | ~4 |
+| | EpiAware: package tools and an org of agent-built packages, the structured workflow | `_partials/24-epiaware.qmd` | ~4 |
 | | Summary | `_partials/29-summary.qmd` | |
 | 3. How I work with agents | Plan slide | `_partials/30-plan.qmd` | |
 | | Setup, agents, prompting, everyday work | `_partials/31-how-i-work.qmd` | ~8 |
@@ -92,3 +93,10 @@ The HPRU deck is talk one, unchanged apart from who, date and venue; its talk pl
 
 Each talk's author writes its plan and summary files too.
 At about 1.5 slides a minute, keep talks 2 to 4 to roughly 35 slides in all; prefer fewer, sparse slides.
+
+Later steer on the fourth example:
+
+> The structured workflow stuff, next bit is EpiAwarePackageTools and EpiAware org work, that is I think the 4th example.
+
+So the structured workflow and agent constraints point is carried by the EpiAware example in talk 2, not by talk 3.
+Talk 3 covers seabbs-bot, seabbs-review-bot, skills, hooks, prompting and everyday work, and links back to EpiAware rather than repeating it.
