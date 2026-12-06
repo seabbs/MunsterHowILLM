@@ -9,6 +9,10 @@ written down
 [👀]{.emoji} **Never be the first reviewer.** Let tests, checks and a
 review bot read agent output first
 ::::
+:::: {.sitem .slate}
+[🤝]{.emoji} **One shared solution.** Agree together what to build, then let
+agents build it once
+::::
 :::: {.sitem .grey}
 [❓]{.emoji} **What is left for us.** Choosing the question, judging whether
 a model is fit for use, and working out which ideas are good

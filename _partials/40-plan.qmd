@@ -3,6 +3,7 @@
 :::: {.columns}
 ::: {.column width="68%"}
 - Where to start with agents
+- Endless agent projects, or one shared solution?
 - What is left for us?
 - Summary
 :::

@@ -31,6 +31,34 @@
 [A workflow for infectious disease modelling][workflow]
 :::
 
+## Endless agent projects, or one shared solution?
+
+:::: {.columns}
+::: {.column width="50%"}
+:::: {.sitem .brick}
+[🌀]{.emoji} **What we could do.** Each of us spins up our own agent
+projects. Many versions of the same thing
+::::
+
+:::: {.sitem .teal}
+[🤝]{.emoji} **What we should do.** Get together, agree what work should
+happen and how, then let agents build one solution we all use
+::::
+:::
+::: {.column width="50%"}
+- Agents make copies cheap. Agreeing what to build is still slow
+- Shared low-level tools, with custom high-level interfaces on top
+- ComposableRecurrences is one attempt, a shared engine for our models
+- Collaboration needs time we used to spend writing code
+:::
+::::
+
+::: {.attribution}
+Islands and shared tools from
+[How do we collaborate when agents write the code?](#how-do-we-collaborate-when-agents-write-the-code)
+in talk 1
+:::
+
 ## What is left for us?
 
 :::: {.columns}
