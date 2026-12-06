@@ -75,7 +75,6 @@ in talk 1
 What is ours, and what is only not yet automated?
 :::
 
-
 ::: {.attribution}
 Adapted from [How I LLM](https://samabbott.co.uk/how-I-llm)
 :::
