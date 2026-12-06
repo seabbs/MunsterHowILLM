@@ -64,8 +64,7 @@
 - Choosing the question
 - Judging whether a model is fit for its use
 - Spotting output that looks right but is wrong
-- Ideas and review, Charlotte Holt's main role on the fine-tuning
-  project
+- Discussing ideas, and working out which are good
 :::
 ::: {.column width="50%"}
 ::: {.callout-important}
