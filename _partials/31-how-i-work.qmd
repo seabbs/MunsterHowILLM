@@ -206,6 +206,8 @@ excerpt of "Rules that never bend" · GitHub search API,
 
 :::: {.columns}
 ::: {.column width="40%"}
+- Runs when my or my bot's pull request opens, and again when I
+  comment `@seabbs-review-bot`. The bot may ask once, after pushing
 - Assume an agent wrote it. Hunt for its house style
 - From round three it reads only what changed. After three rounds it
   asks the author to rethink the approach
