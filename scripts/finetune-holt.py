@@ -21,9 +21,12 @@ OUT = OUT / "finetune-holt.png"
 
 # (kind, issue, date opened, short label)
 ISSUES = [
-    ("Ideas", 538, date(2026, 11, 20), "Nowcast first, then the model"),
-    ("Ideas", 1257, date(2026, 11, 27), "Are we duplicating hub models?"),
-    ("Ideas", 1443, date(2026, 12, 3), "A checkpoint per target"),
+    ("Ideas to discuss", 538,
+     date(2026, 11, 20), "Nowcast first, then the model"),
+    ("Ideas to discuss", 1257,
+     date(2026, 11, 27), "Are we duplicating hub models?"),
+    ("Ideas to discuss", 1443,
+     date(2026, 12, 3), "A checkpoint per target"),
     ("Text and figures", 1154, date(2026, 11, 25), "Introduction"),
     ("Text and figures", 1255, date(2026, 11, 27), "First read-through"),
     ("Text and figures", 1288, date(2026, 11, 27), "Figures 1 and 2"),
@@ -34,7 +37,7 @@ ISSUES = [
     ("Running it", 1421, date(2026, 12, 3), "GPU run on the cluster"),
 ]
 COLOURS = {
-    "Ideas": TEAL,
+    "Ideas to discuss": TEAL,
     "Text and figures": SLATE,
     "Text against code": BRICK,
     "Running it": GREY,

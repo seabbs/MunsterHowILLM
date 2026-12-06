@@ -201,20 +201,30 @@ read 6 December 2026
 
 - Mostly reviewing text. Flagging inconsistencies and parts that are
   hard to understand
-- Many contributions at the level of ideas. Ideas are what is important
+- Discussing ideas, and working out which are good, is now the critical
+  part
 ::::
 :::: {.cbox .slate}
 **What changed**
 
 - In the past she would have implemented parts
-- That is now work for a machine guided by someone with more domain
-  expertise, at least to be efficient
+- That is now for a machine guided by someone with more domain
+  expertise
+- A student guiding the agents is less efficient. With a less clear
+  picture of the result, they are more easily steered by the model
 ::::
 :::: {.cbox .brick}
-**The hard part**
+**The hard parts**
 
+- Showing the value of her contribution
+- Making sure she learns what matters now, a feel for a project and
+  critical judgement
+- Pointing her to where it is useful to look, as the project churns
+- Balancing time spent on her understanding against doing the
+  project
+- This is not a training project. In one, the balance would tip
+  towards learning
 - Making sure the work pauses to take her advice
-- An agent answered her issues directly. I replied "this was rogue"
 ::::
 :::::
 :::
@@ -228,8 +238,8 @@ style="height: 120px;">Charlotte Holt, PhD student</div>
 
 ![](figures/finetune-holt.png){width="100%"
 fig-alt="Nine of Charlotte Holt's issues from 20 November to
-3 December 2026, coloured by kind. Ideas, nowcast first then the model,
-are we duplicating hub models, and a checkpoint per target. Text and
+3 December 2026, coloured by kind. Ideas to discuss, nowcast first then
+the model, are we duplicating hub models, and a checkpoint per target. Text and
 figures, the introduction, a first read-through, and Figures 1 and 2.
 Text against code, models planned against built, and text that does
 not match the code. Running it, a GPU run on the cluster."}
