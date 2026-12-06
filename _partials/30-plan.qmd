@@ -2,7 +2,8 @@
 
 :::: {.columns}
 ::: {.column width="68%"}
-- Instruction files and skills
+- My setup on every machine
+- Skills
 - Claude next to my editor
 - Two bots and their prompts
 - Who reviews, and in what order

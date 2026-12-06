@@ -1,40 +1,42 @@
-## Instruction files that link to existing docs
+## My setup on every machine
 
 :::: {.columns}
 ::: {.column width="40%"}
-- Agents read an `AGENTS.md` or `CLAUDE.md` file at the start of each
-  session
-- Mine mostly link to docs written for people, such as style guides
-- The agent reads what a new contributor would
-- My global file adds my own habits, such as writing style
-- Hooks, code that runs before or after each agent action, matter less
-  than they did
+- One public repository holds my Claude Code setup. Skills come from a
+  second one
+- A script links it into place on my laptop and on archie, an always-on
+  Linux machine. Daily jobs keep both up to date
+- The bots run on archie and in cloud sessions that clone the same
+  repository
+- Instruction files mostly link to docs written for people, as in the
+  EpiAware example. Mine add habits such as writing style
+- Hooks are scripts that run before or after an agent action. One blocks
+  a pull request until the checks have run. They matter less as models
+  improve
 :::
 ::: {.column width="60%"}
-```markdown
-# ComposableRecurrences
-
-Standards and how-to live in the docs, not here.
-
-- [Ecosystem design](https://epiaware.org/approaches/)
-- [Package standards](https://epiawarepackagetools...)
-- [Test infrastructure](https://epiawarepackagetools...)
-- [ComposableRecurrences documentation](...)
-- [ColPrac](https://github.com/SciML/ColPrac)
-```
-
-```markdown
-## Writing style
-- Minimise colon use in prose
-- Say each point once
-```
+![](figures/how-devices.png){width="100%"
+fig-alt="The seabbs/dotfiles repository in the centre holds CLAUDE.md,
+settings, hooks, commands, setup scripts and the bot prompts and scripts,
+with seabbs/skills alongside. Arrows lead to the laptop, with a Mac setup
+script and launchd jobs; to archie, an always-on Linux box with cron and
+tmux sessions, where the review bot also runs; and to cloud sessions,
+which clone the repository and read a prompt file, where seabbs-bot and
+the review bot run. A dashed arrow leads from the phone to archie over a
+private network. Sam's photo sits by the laptop and phone, the bot
+avatars where the bots run."}
 
 ::: {.attribution}
-[ComposableRecurrences.jl/AGENTS.md](https://github.com/EpiAware/ComposableRecurrences.jl/blob/main/AGENTS.md),
-excerpt · my global `CLAUDE.md`, excerpt
+[seabbs/dotfiles](https://github.com/seabbs/dotfiles) `claude/link.sh`,
+`claude/settings.json`, `jobs/setup.sh` and `remote/agents-hub.md` ·
+[seabbs/skills](https://github.com/seabbs/skills)
 :::
 :::
 ::::
+
+<!-- CHECK: phone access is inferred. how-I-llm says Sam steers from a
+phone, and remote/agents-hub.md sets up Tailscale and mosh into archie's
+tmux. Is that how the phone gets in? -->
 
 ## Skills that record how I work
 
@@ -107,7 +109,8 @@ fig-alt="Two pipelines. The seabbs-bot worker runs every six hours. A
 cloud session with Opus reads bot-worker.md, a scan script decides that
 only Sam's tags are tasks, subagents take one task each on a branch with
 a pull request, and it reports what it did and what needs Sam. The
-seabbs-review-bot runs every hour. A Sonnet driver reads
+seabbs-review-bot runs hourly in the cloud and every five minutes on
+archie. A Sonnet driver reads
 bot-reviewer.md, review-bot.sh applies gates in bash and picks the pull
 requests, a Sonnet reviewer with read-only tools and no token reads each
 one inside a bwrap sandbox, and the script posts as the app after the
@@ -129,10 +132,6 @@ reviewer exits."}
 `README.md` and `routines/*.json` ·
 [scripts/bot-common.sh](https://github.com/seabbs/dotfiles/blob/main/scripts/bot-common.sh)
 :::
-
-<!-- CHECK: the routines are templates in cloud/routines. bot-report says
-review-bot.sh also polls from cron on archie every five minutes. Which
-schedule is live now? -->
 
 ## What the bots' prompts say
 

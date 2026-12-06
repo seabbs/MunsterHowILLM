@@ -70,7 +70,7 @@ row(38, "seabbs-bot worker", slate, "#eef0f7", [
     ("Report", "what it did,\nwhat needs Sam"),
 ])
 row(6, "seabbs-review-bot", brick, "#f7ecea", [
-    ("Schedule", "every hour"),
+    ("Schedule", "hourly in the cloud,\nevery 5 min on archie"),
     ("Driver", "Sonnet reads\nbot-reviewer.md"),
     ("review-bot.sh", "gates in bash\npick the PRs"),
     ("Reviewer", "Sonnet, read-only,\nno token"),

@@ -2,8 +2,11 @@
 
 ::::: {.summary-list}
 :::: {.sitem .teal}
-[📚]{.emoji} **Instructions and skills.** Mostly links to docs I already
-use, and my own workflow written down
+[💻]{.emoji} **One setup everywhere.** One repository sets up my laptop,
+archie and the cloud. Hooks matter less as models improve
+::::
+:::: {.sitem .grey}
+[📚]{.emoji} **Skills.** Guides I like and my own workflow, written down
 ::::
 :::: {.sitem .slate}
 [🤖]{.emoji} **Two bots.** Prompts in a public repository, simple checks in
