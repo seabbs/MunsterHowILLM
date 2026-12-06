@@ -2,13 +2,12 @@
 
 :::: {.columns}
 ::: {.column width="68%"}
-- Instructions and skills that point at docs I like
-- Claude beside my editor
-- Hooks
-- Two bots, and their prompts
-- Never the first reviewer
+- Instruction files and skills
+- Claude next to my editor
+- Two bots and their prompts
+- Who reviews, and in what order
 - How I prompt
-- Reading as little raw agent text as I can
+- Reading less agent text
 - Summary
 :::
 ::: {.column width="32%"}
