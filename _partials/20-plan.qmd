@@ -2,10 +2,10 @@
 
 :::: {.columns}
 ::: {.column width="68%"}
-- chronodist. Ideas we had no time to try, built over a weekend
-- The BDBV forecasting hub. Porting models between languages
+- Building chronodist over a weekend
+- Porting models between languages for an outbreak forecasting hub
 - Fine-tuning a foundation model for nowcasting
-- EpiAware. Many small packages and one standard
+- EpiAware, a set of small packages with one standard
 - Summary
 :::
 ::: {.column width="32%"}

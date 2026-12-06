@@ -1,27 +1,27 @@
-## Ideas we talked about but had no time to try
+## Ideas for improving chronofix
 
 :::: {.columns}
 ::: {.column width="42%"}
 ::::: {.stack-grid}
 :::: {.cbox .teal}
-**What chronofix is**
+**What it is**
 
 - An R package by Ed Knock and Rebecca Nash at Imperial
-- Corrects wrong and missing dates in outbreak line lists and estimates
-  the delays between events
+- It corrects wrong and missing dates in outbreak line lists
+- It estimates the delays between events
 ::::
 :::: {.cbox .slate}
 **What we talked about**
 
-- Sum out the true dates rather than sample them
-- Build it on epidist, our package for estimating delays
-- Every delay could then take a regression formula
-- Correct for events that have not happened yet during an outbreak
+- Sum over the possible true dates instead of sampling them
+- Build it on epidist, our delay package, so delays can vary with
+  covariates
+- Allow for events that have not happened yet
 ::::
 :::: {.cbox .brick}
 **The problem**
 
-- Nobody had the capacity to explore them
+- No one had time to try them
 ::::
 :::::
 <!-- CHECK: "we talked about" is Sam's account of conversations with the
@@ -47,7 +47,7 @@ Figure from
 :::
 ::::
 
-## Built over a weekend whilst I was at the allotment
+## Building chronodist over a weekend whilst I was at the allotment
 
 :::: {.columns}
 ::: {.column width="40%"}
@@ -55,22 +55,21 @@ Figure from
 :::: {.cbox .teal}
 **What agents built**
 
-- chronodist, an R package fitted through epidist and Stan
+- chronodist, an R package built on epidist
 - All three ideas were in the first model, on Friday afternoon
-- The rest of the weekend went on checking it, speed and documentation
+- The rest of the weekend went on checks, speed and documentation
 ::::
 :::: {.cbox .slate}
 **What it adds**
 
-- A smooth prior on onset dates. Less bias when cases grow or fall
-- Articles comparing it with chronofix, on Ebola and in real time
+- A smooth prior on onset dates, for less bias when cases rise or fall
+- Articles comparing it with chronofix
 ::::
 :::: {.cbox .brick}
 **By Sunday night**
 
-- 117 merged pull requests between the first commit, Friday 16:37,
-  and Sunday 22:05
-- 204 tests, and about 4,800 lines of R and 2,600 of Stan
+- 117 changes merged since Friday afternoon
+- About 4,800 lines of R and 2,600 of Stan, with 204 tests
 ::::
 :::::
 <!-- CHECK: "whilst I was at the allotment" is from Sam's brief. Merges
@@ -94,7 +93,7 @@ seabbs-bot, UK time
 :::
 ::::
 
-## Is it any good?
+## How chronodist compares with chronofix
 
 :::: {.columns}
 ::: {.column width="42%"}
@@ -102,23 +101,22 @@ seabbs-bot, UK time
 :::: {.cbox .teal}
 **What we checked**
 
-- Fitted alongside chronofix on the West African Ebola line list
-- The three fits agree on most delays
-- 2 to 9 times the effective samples per second of chronofix with the
-  defaults, and 37 to 243 times set up like chronofix
+- Both fitted to the West African Ebola line list
+- The fits agree on most delays
+- 2 to 9 times faster than chronofix with default settings
+- 37 to 243 times faster when set up like chronofix
 ::::
 :::: {.cbox .slate}
 **Where chronofix does better**
 
-- Continuous time, so no daily approximation in a chain of delays
+- It works in continuous time, with no rounding to days
 - Easier to write down and to extend
 ::::
 :::: {.cbox .brick}
 **What went wrong**
 
-- A likelihood bug dropped true dates far from the records. The error
-  rate came out too low until Saturday night
-- The docs claimed more than any article showed. Those claims were cut
+- Until Saturday night a bug made the share of wrong dates look too low
+- The documentation claimed more than the analyses showed. We cut it back
 - My review changed how the Ebola comparison is framed
 ::::
 :::::

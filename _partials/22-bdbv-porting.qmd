@@ -1,4 +1,4 @@
-## A new hub target our model could not meet
+## A new nowcasting target from the BDBV Modeling Hub
 
 <!-- CHECK: Sam's story is "back from holiday, blindsided that there was
 going to be a hub". The hub repo was created 11 June 2026 and our Julia
@@ -10,24 +10,24 @@ joint model submitted to its first round as epiforecasts-renewal from
 ::: {.column width="40%"}
 ::::: {.stack-grid}
 :::: {.cbox .teal}
-**What changed**
+**What it is**
 
-- In October the BDBV Modeling Hub opened a nowcasting round
-- Weekly confirmed cases by week of symptom onset, for provinces and
-  health zones
-- Missing onsets are imputed by a simple method that is likely biased
+- A hub that collects forecasts of the Bundibugyo virus outbreak
+- In October it asked for nowcasts, estimates of cases not yet reported
+- Weekly cases by date of symptom onset, by province and health zone
+- It fills in missing onset dates with a simple, likely biased method
 ::::
 :::: {.cbox .slate}
-**Our model**
+**The problem**
 
-- [BVDOutbreakSize](#estimating-the-size-of-the-2026-bundibugyo-virus-outbreak),
-  from talk 1, had no way to match that target
+- [Our model from talk 1](#estimating-the-size-of-the-2026-bundibugyo-virus-outbreak)
+  could not produce this target
 ::::
 :::: {.cbox .brick}
 **The choice**
 
-- Adapt the Julia model, or test whether porting between languages is
-  now cheap
+- Adapt our Julia model, or test whether moving models between languages
+  is now cheap
 ::::
 :::::
 :::
@@ -49,7 +49,7 @@ read 6 December 2026
 :::
 ::::
 
-## Porting everything into CDC's PyRenew
+## Porting our models into CDC's PyRenew
 
 <!-- CHECK: "something like our Julia model" is Sam's wording. The first
 PyRenew code came in as "Sync the PyRenew model code from the prototype"
@@ -68,14 +68,13 @@ PyRenew code came in as "Sync the PyRenew model code from the prototype"
 **What we ported**
 
 - Something like our Julia model
-- Reporting delays from our epinowcast Stan package, for more believable
-  delays
+- Reporting delays from epinowcast, our R and Stan package
 ::::
 :::: {.cbox .brick}
 **How we checked**
 
-- The delay and baseline ports are tested against the original
-  packages, run in R
+- The delay and baseline ports are tested against the original R
+  packages
 ::::
 :::::
 :::
@@ -91,13 +90,12 @@ checked against R fixtures."}
 ::: {.attribution}
 [PyRenew](https://github.com/CDCgov/PyRenew) ·
 [epinowcast](https://package.epinowcast.org) ·
-[bdbv-hub-modelling](https://github.com/seabbs/bdbv-hub-modelling),
-`packages/nowcastrenewal` and `packages/nowcastbaselines`
+[bdbv-hub-modelling](https://github.com/seabbs/bdbv-hub-modelling)
 :::
 :::
 ::::
 
-## The hub had no nowcast baseline, so we ported one
+## Porting a baseline nowcast from R to Python
 
 <!-- CHECK: which model drew docs/assets/example-submission-nowcast.png
 (copied as figures/bdbv-porting-submission.png). Alt text says "a
@@ -107,25 +105,22 @@ submission" only. -->
 ::: {.column width="40%"}
 ::::: {.stack-grid}
 :::: {.cbox .teal}
-**The gap**
+**The problem**
 
-- The hub baseline is a random walk with no correction for reporting
-  delays
+- The hub's baseline is a random walk that ignores reporting delays
 - Our recent paper argues nowcasts need a baseline that handles delays
 ::::
 :::: {.cbox .slate}
 **The port**
 
-- One language for the project, so baselinenowcast moved from R to
-  Python and JAX
-- Adapted for small counts, zeros and data released more than a day
-  apart
+- baselinenowcast, our R package of simple nowcasts, moved to Python
+- Adapted for small counts, zeros and data released days apart
 ::::
 :::: {.cbox .brick}
 **What still needed a person**
 
-- The first noise model, a Skellam, drew counts below those already
-  reported. Replaced after five days
+- The first noise model predicted fewer cases than already reported.
+  Replaced after five days
 - Small provinces did the same in the renewal model
 - We submit $R_t$, the reproduction number, and recommend nobody uses it
 ::::
