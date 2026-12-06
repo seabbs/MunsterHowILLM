@@ -1,3 +1,302 @@
-## TODO 23-finetune
+## Teaching a foundation model about reporting delays
 
-Placeholder.
+<!-- CHECK: the fine-tuning work first appears in bdbv-hub-modelling on
+13 November 2026 (paper skeleton, Figure 1); the dashboard of
+16 November already shows rounds r4 and "slots", so earlier work lived
+elsewhere (BDBVHubRenewal?). No start date is given on the slide. -->
+
+:::: {.columns}
+::: {.column width="40%"}
+::::: {.stack-grid}
+:::: {.cbox .teal}
+**What it is**
+
+- A foundation model is a neural network trained on very many time
+  series. It forecasts new ones with no setup
+- Fine-tuning trains it a little further on data from your problem
+::::
+:::: {.cbox .slate}
+**The idea**
+
+- These models were not trained on reporting delays
+- We simulate outbreaks as they are reported, with epinowcast's
+  reporting model in PyRenew
+- Then fine-tune Chronos-2 on the reporting triangle
+::::
+:::: {.cbox .brick}
+**Where it came from**
+
+- "An outbreak-specific foundation model that handles data changing
+  over time is a project I would like to be involved in." September 2026
+::::
+:::::
+:::
+::: {.column width="60%"}
+![](figures/finetune-pipeline-inputs.png){width="100%"
+fig-alt="Top, five boxes in a row for the simulation layers, infections,
+observation, reporting delays, reporting system, and places and strata.
+Below, the model inputs for three places, C and its two children A and
+B. Each place has a target row, three lag rows of counts reported so
+far, and a 7-day sum row. A vertical line marks the last complete date,
+then a nowcast stretch where the lag rows fill in a staircase, then a
+forecast stretch."}
+
+::: {.attribution}
+Abbott et al., in preparation, Fine-tuning a time series foundation model
+on synthetic infectious disease surveillance data,
+[bdbv-hub-modelling](https://github.com/seabbs/bdbv-hub-modelling)
+`paper/`, Fig. 1 A and B · Ansari et al. 2025, Chronos-2 · Quote from
+the VUB keynote, September 2026
+:::
+:::
+::::
+
+## Telling the model which series belong together
+
+:::: {.columns}
+::: {.column width="40%"}
+::::: {.stack-grid}
+:::: {.cbox .teal}
+**In Chronos-2**
+
+- Attention lets each series weigh what the others are doing
+- It cannot tell a lag series from another place's count
+::::
+:::: {.cbox .slate}
+**What we added**
+
+- A learned bias for each relation. Delays of one place, a sum and
+  its days, a region and its places
+- LoRA trains a small update to about 1% of the weights
+::::
+:::: {.cbox .brick}
+**How we test it**
+
+- Held-out simulations, the German COVID-19 nowcast hub, and live in
+  the Ebola forecasting hub
+::::
+:::::
+:::
+::: {.column width="60%"}
+![](figures/finetune-attention.png){width="100%"
+fig-alt="Left, a parent place C with children A and B, joined by up and
+down arrows. Middle, a grid of every series against every other,
+coloured by relation, delays within a place, aggregate-of, child to
+parent and parent to child, or no bias. Right, the bias grid is added to
+the attention scores before the softmax, one bias per relation, layer
+and head."}
+
+::: {.attribution}
+Abbott et al., in preparation,
+[bdbv-hub-modelling](https://github.com/seabbs/bdbv-hub-modelling)
+`paper/`, Fig. 1 C · After Woo et al. 2024, Moirai, and Yang et al. 2022,
+TableFormer
+:::
+:::
+::::
+
+## Agents built the machinery around the model
+
+<!-- CHECK: commit counts are from `git log` on bdbv-hub-modelling,
+27 October to 5 December 2026: 3,267 commits, 2,119 by seabbs-bot and
+954 by "Sam Abbott (bot)". Is the second identity also agent work? -->
+
+:::: {.columns}
+::: {.column width="40%"}
+::::: {.stack-grid}
+:::: {.cbox .teal}
+**A custom dashboard**
+
+- Loss, checkpoint scores and German nowcasts while a run trains
+- Agents on each machine post what they did to a shared log at the
+  bottom
+::::
+:::: {.cbox .slate}
+**Adapting the model code**
+
+- Chronos-2's group attention rewritten without its dense mask
+- Training steps sized to fit each GPU's free memory
+- One fix took a step from 2.2 to 1.4 seconds
+::::
+:::: {.cbox .brick}
+**Scale**
+
+- 3,267 commits in under six weeks, most by agents
+- A side project with no direct funding. Not possible without heavy
+  use of LLMs
+::::
+:::::
+:::
+::: {.column width="60%"}
+![](figures/finetune-dashboard.png){height="700px" fig-align="center"
+fig-alt="The fine-tuning dashboard on 16 November 2026. A row of status
+tiles, step 2300, 28 steps a minute, next checkpoint, time to finish,
+learning rate and trainer alive. Below, plots of training loss and
+held-out loss by source falling over steps, tables of checkpoints with
+their scores, and a panel comparing checkpoints on German data."}
+
+::: {.attribution}
+[bdbv-hub-modelling](https://github.com/seabbs/bdbv-hub-modelling)
+`paper/figures/dashboard-2026-11-16.png` · git log, PRs
+[#328](https://github.com/seabbs/bdbv-hub-modelling/pull/328),
+[#1476](https://github.com/seabbs/bdbv-hub-modelling/pull/1476),
+[#1472](https://github.com/seabbs/bdbv-hub-modelling/pull/1472),
+read 6 December 2026
+:::
+:::
+::::
+
+## One workflow on three kinds of GPU
+
+<!-- CHECK: the RTX 2070 is named in workflow/config.yaml without a
+host; the figure puts it on archie. The laptop's role is from
+workflow/README.md (checkpoint scoring on an M4 Max) and
+config/local.env (FORECAST_DEVICE=mps); confirm it also trains. -->
+
+:::: {.columns}
+::: {.column width="40%"}
+::::: {.stack-grid}
+:::: {.cbox .teal}
+**Snakemake**
+
+- A workflow tool that reruns only what changed
+- Simulation, fine-tuning, scoring and the paper's figures in one
+  workflow
+::::
+:::: {.cbox .slate}
+**Slurm and GPUs**
+
+- Agents wrote the profile for the cluster's job scheduler
+- Precision is picked from the GPU. On the RTX 2070, fp16 ran 60
+  steps a minute to fp32's 45
+::::
+:::: {.cbox .brick}
+**What kept it on track**
+
+- A structured workflow and tight limits on the agents. More on this
+  with EpiAware
+::::
+:::::
+:::
+::: {.column width="60%"}
+![](figures/finetune-hosts.png){width="100%"
+fig-alt="A Snakemake workflow box listing simulate outbreaks, fine-tune
+with LoRA, score checkpoints, evaluate and paper, and 91 rules. Arrows
+lead to three machines, a laptop with an Apple M4 Max in fp32, the
+archie workstation with an NVIDIA RTX 2070 in fp16, and the LSHTM
+cluster under Slurm with two NVIDIA A40s in bf16. All three feed a
+dashboard of loss, scores and nowcasts."}
+
+::: {.attribution}
+[bdbv-hub-modelling](https://github.com/seabbs/bdbv-hub-modelling)
+`workflow/config.yaml`, `workflow/README.md`, `workflow/rules/`, read
+6 December 2026 · Drawn with `scripts/finetune-hosts.py`
+:::
+:::
+::::
+
+## What went wrong
+
+<!-- CHECK: the cluster failures are from issue #1421 (Charlotte Holt,
+3 to 4 December 2026) and fixes #1462 and #1487. The trainer kill is
+issue #1432, fixed in #1438. Bremen is from paper/main.qmd, Results,
+"An example from the German development period"; the paper says the
+simulations later added sustained over-reporting. -->
+
+:::: {.columns}
+::: {.column width="40%"}
+::::: {.stack-grid}
+:::: {.cbox .brick}
+**The first cluster run**
+
+- No git on the nodes, and every job checked git first
+- The trainer asked for 4 GB, was killed, and then held a GPU for
+  about 12 hours doing nothing
+::::
+:::: {.cbox .slate}
+**Training**
+
+- A trainer killed at the wrong moment could not finish without a
+  fix by hand
+::::
+:::: {.cbox .teal}
+**The model**
+
+- Bremen withdrew many early reports in January 2022
+- The fine-tuned model read them as a rise, and got worse with more
+  training. Our simulations almost never over-reported
+::::
+:::::
+:::
+::: {.column width="60%"}
+![](figures/finetune-bremen.png){width="85%" fig-align="center"
+fig-alt="Bremen hospitalisations as a 7-day sum. The fine-tuned model's
+nowcast on 12 January 2022 is 350, with a dashed line up to its 90%
+upper bound of 850. The final count is about 120."}
+
+::: {.attribution}
+[bdbv-hub-modelling](https://github.com/seabbs/bdbv-hub-modelling)
+issues [#1421](https://github.com/seabbs/bdbv-hub-modelling/issues/1421)
+and [#1432](https://github.com/seabbs/bdbv-hub-modelling/issues/1432),
+PRs [#1462](https://github.com/seabbs/bdbv-hub-modelling/pull/1462),
+[#1487](https://github.com/seabbs/bdbv-hub-modelling/pull/1487) and
+[#1438](https://github.com/seabbs/bdbv-hub-modelling/pull/1438) ·
+`paper/main.qmd`, read 6 December 2026 · Drawn with
+`scripts/finetune-bremen.py`
+:::
+:::
+::::
+
+## Working with an early career researcher
+
+:::: {.columns}
+::: {.column width="40%"}
+::::: {.stack-grid}
+:::: {.cbox .teal}
+**Her role**
+
+- Mostly reviewing text. Flagging inconsistencies and parts that are
+  hard to understand
+- Many contributions at the level of ideas. Ideas are what is important
+::::
+:::: {.cbox .slate}
+**What changed**
+
+- In the past she would have implemented parts
+- That is now work for a machine guided by someone with more domain
+  expertise, at least to be efficient
+::::
+:::: {.cbox .brick}
+**The hard part**
+
+- Making sure the work pauses to take her advice
+- An agent answered her issues directly. I replied "this was rogue"
+- One answer to the training question in
+  [Challenges](#/challenges)
+::::
+:::::
+:::
+::: {.column width="60%"}
+```{=html}
+<div class="people" style="grid-template-columns: 1fr;">
+<div><img src="figures/charlotte-holt.png" alt="Charlotte Holt"
+style="height: 120px;">Charlotte Holt, PhD student</div>
+</div>
+```
+
+![](figures/finetune-holt.png){width="100%"
+fig-alt="Nine of Charlotte Holt's issues from 20 November to
+3 December 2026, coloured by kind. Ideas, nowcast first then the model,
+are we duplicating hub models, and a checkpoint per target. Text and
+figures, the introduction, a first read-through, and Figures 1 and 2.
+Text against code, models planned against built, and text that does
+not match the code. Running it, a GPU run on the cluster."}
+
+::: {.attribution}
+[bdbv-hub-modelling](https://github.com/seabbs/bdbv-hub-modelling)
+issues by [ch-holt](https://github.com/ch-holt), 9 of 13, read
+6 December 2026. Grouping ours ·
+[#1421](https://github.com/seabbs/bdbv-hub-modelling/issues/1421)
+:::
+:::
+::::
