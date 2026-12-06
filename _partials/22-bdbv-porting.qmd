@@ -116,22 +116,6 @@ submission" only. -->
 - baselinenowcast, our R package of simple nowcasts, moved to Python
 - Adapted for small counts, zeros and data released days apart
 ::::
-:::: {.cbox .brick}
-**What still needed a person**
-
-- The first noise model predicted fewer cases than already reported.
-  Replaced after five days
-- Small provinces did the same in the renewal model
-- We submit $R_t$, the reproduction number, and recommend nobody uses it
-::::
-
-<!-- CHECK: Skellam in f33afcb8e (30 Oct), replaced by negative binomial
-additions minus Poisson removals in dadaf912e (3 Nov, co-authored by
-Sam). That it drew below reported counts, and that Sam caught it, is
-from Sam's earlier feedback, not the commit message. Small provinces:
-90f777314 (5 Nov) "Keep the reported count in renewalsp's draws for small
-provinces". Rt line: repo README and seabbs-renewal hub metadata. -->
-
 :::::
 :::
 ::: {.column width="60%"}
@@ -150,7 +134,68 @@ Wellcome Open Research ·
 [BDBVHub-baseline](https://github.com/InsightNet-US/BDBV-Modeling-Hub/blob/main/model-metadata/BDBVHub-baseline.yml)
 metadata ·
 [bdbv-hub-modelling](https://samabbott.co.uk/bdbv-hub-modelling/),
-example submission, commits f33afcb, dadaf91 and 90f7773
+example submission
+:::
+:::
+::::
+
+## What still needed a person
+
+<!-- CHECK: "the heuristic approach" is not named in the repo, issues or
+PRs. Best guess is the random walk nowcast (seabbs-rwnowcast): a
+baselinenowcast nowcast with a random walk forward. Sam, confirm or name
+it. Sources for the other lines: issues #17 and #18 (Sam: do not skip the
+latest week; the 50% walk cut is "an overreaction to low sample"),
+commits 1e88ab8 and 4030b50 (28 Oct). Skellam added f33afcb (30 Oct),
+replaced dadaf91 (3 Nov, co-authored by Sam); that it drew below
+reported counts is from Sam's feedback notes, not the commit message.
+No filling in or smoothing: Sam called an EM split of release
+increments "super dodgy" (feedback notes, 2 Nov). Gate: fixed floor of
+20 removed (#884), reinstated (#892), replaced by Poisson limits of the
+recent maximum (#895, 24 Nov), then plausibility made warn-only (#1024,
+24 Nov). R_t: repo README and seabbs-renewal hub metadata. -->
+
+:::: {.columns}
+::: {.column width="45%"}
+::::: {.stack-grid}
+:::: {.cbox .teal}
+**The models**
+
+- A simple fallback: a baseline nowcast with a random walk forward
+- Nowcast the latest week too, and size the walk from every week
+::::
+:::: {.cbox .slate}
+**The noise model**
+
+- The first predicted fewer cases than already reported. I chose new
+  reports minus removals, each sized from the data
+- No filling in or smoothing of the data, and no dropped releases
+::::
+:::: {.cbox .brick}
+**The checks before submitting**
+
+- Checks against recent counts were hard to set for small counts. They
+  now only warn, and I read them
+- We submit $R_t$, the reproduction number, and recommend nobody uses it.
+  It comes from onsets the hub filled in
+::::
+:::::
+:::
+::: {.column width="55%"}
+![](figures/bdbv-porting-chain.png){width="100%"
+fig-alt="Five candidate models, most to least complex, each passing down
+to the next if it fails: the renewal model informed by BVDOutbreakSize,
+the renewal model fitted to each province on its own, the renewal model
+of health zones, a random walk from a baseline nowcast, and a random
+walk. Each points into a box of checks, hub format and fit converged,
+with a note that plausibility only warns and I read it in the pull
+request. The first to pass is submitted."}
+
+::: {.attribution}
+[bdbv-hub-modelling](https://github.com/seabbs/bdbv-hub-modelling)
+issues #17 and #18, pull requests #884, #895 and #1024, and git log ·
+[seabbs-renewal](https://github.com/InsightNet-US/BDBV-Modeling-Hub/blob/main/model-metadata/seabbs-renewal.yml)
+metadata
 :::
 :::
 ::::

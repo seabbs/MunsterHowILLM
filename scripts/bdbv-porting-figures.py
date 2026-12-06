@@ -6,7 +6,8 @@ Shares its style with scripts/agents-time.py.
 Usage:
     ./scripts/bdbv-porting-figures.py
 
-Writes figures/bdbv-porting-ports.png and figures/bdbv-porting-timeline.png.
+Writes figures/bdbv-porting-ports.png, figures/bdbv-porting-timeline.png
+and figures/bdbv-porting-chain.png.
 Dates are from the git log of seabbs/bdbv-hub-modelling and the commit
 history of InsightNet-US/BDBV-Modeling-Hub, read 6 December 2026.
 """
@@ -109,5 +110,37 @@ def timeline():
     fig.savefig(figs / "bdbv-porting-timeline.png", facecolor="white")
 
 
+def chain():
+    fig, ax = canvas(110, 66)
+    models = [
+        ("Renewal model informed by BVDOutbreakSize", teal),
+        ("Renewal model, each province on its own", teal),
+        ("Renewal model of health zones", teal),
+        ("Random walk from a baseline nowcast", brick),
+        ("Random walk", muted),
+    ]
+    text(ax, 30, 63, "Candidates, most to least complex", muted,
+         fontsize=14)
+    for i, (label, col) in enumerate(models):
+        yc = 54 - i * 11.5
+        box(ax, 1, yc - 4.2, 59, yc + 4.2, col, col)
+        text(ax, 30, yc, label, "white", fontsize=14, fontweight="bold")
+        arrow(ax, 60, yc, 69, yc, col)
+        if i < len(models) - 1:
+            arrow(ax, 30, yc - 4.4, 30, yc - 7.1, muted, lw=1.8)
+            text(ax, 39, yc - 5.75, "fails", muted, fontsize=12)
+    box(ax, 70, 4, 92, 60, slate, grey, lw=2.5)
+    text(ax, 81, 46, "Checks", slate, fontsize=15, fontweight="bold")
+    text(ax, 81, 34, "Hub format\n\nFit\nconverged", slate, fontsize=13)
+    text(ax, 81, 16,
+         "Plausibility\nonly warns.\nI read it in\nthe pull\nrequest",
+         muted, fontsize=12)
+    arrow(ax, 93, 32, 99, 32, slate)
+    text(ax, 104, 32, "First\nto pass\nis\nsubmitted", ink,
+         fontsize=13, fontweight="bold")
+    fig.savefig(figs / "bdbv-porting-chain.png", facecolor="white")
+
+
 ports()
 timeline()
+chain()
