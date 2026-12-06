@@ -10,17 +10,18 @@ Writes figures/how-bots.png.
 from pathlib import Path
 
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
+from matplotlib.patches import Circle, FancyArrowPatch, FancyBboxPatch
 
-out = Path(__file__).resolve().parent.parent / "figures" / "how-bots.png"
+figs = Path(__file__).resolve().parent.parent / "figures"
+out = figs / "how-bots.png"
 
 teal, slate, brick = "#1f6f8b", "#4a5899", "#b5432f"
 ink, muted = "#333333", "#6b7280"
 plt.rcParams.update({"font.size": 15, "font.family": "DejaVu Sans"})
-fig, ax = plt.subplots(figsize=(12, 5.9), dpi=200)
+fig, ax = plt.subplots(figsize=(12, 6.3), dpi=200)
 fig.subplots_adjust(0, 0, 1, 1)
 ax.set_xlim(0, 120)
-ax.set_ylim(0, 59)
+ax.set_ylim(0, 63)
 ax.set_aspect("equal")
 ax.axis("off")
 
@@ -48,8 +49,17 @@ def arrow(a, b, color=ink):
 w, gap, h = 20.4, 3.5, 15
 
 
-def row(y0, title, edge, fill, steps):
-    ax.text(1, y0 + h + 3.2, title, color=edge, fontsize=17,
+def avatar(x, y, img, edge, r=3.6):
+    im = plt.imread(figs / img)
+    art = ax.imshow(im, extent=(x - r, x + r, y - r, y + r), zorder=3)
+    art.set_clip_path(Circle((x, y), r, transform=ax.transData))
+    ax.add_patch(Circle((x, y), r, fill=False, edgecolor=edge, lw=2.5,
+                        zorder=4))
+
+
+def row(y0, title, edge, fill, steps, img):
+    avatar(4.6, y0 + h + 4.6, img, edge)
+    ax.text(10, y0 + h + 4.6, title, color=edge, fontsize=17,
             fontweight="bold", va="center")
     x = 1
     for i, (head, sub) in enumerate(steps):
@@ -68,14 +78,14 @@ row(38, "seabbs-bot worker", slate, "#eef0f7", [
     ("Scan script", "only Sam's tags\nare tasks"),
     ("Subagents", "one per task,\nbranch and PR"),
     ("Report", "what it did,\nwhat needs Sam"),
-])
+], "seabbs-bot.jpg")
 row(6, "seabbs-review-bot", brick, "#f7ecea", [
     ("Schedule", "hourly in the cloud,\nevery 5 min on archie"),
     ("Driver", "Sonnet reads\nbot-reviewer.md"),
     ("review-bot.sh", "gates in bash\npick the PRs"),
     ("Reviewer", "Sonnet, read-only,\nno token"),
     ("Script posts", "as the app,\nafter it exits"),
-])
+], "seabbs-review-bot.jpg")
 
 # The sandbox around the reviewer: no credential inside it.
 sx = 1 + 3 * (w + gap)

@@ -46,66 +46,82 @@ tmux. Is that how the phone gets in? -->
   task needs it
 - Many write down a guide I like, such as a blog post on pull requests
 - Others record my own workflow, such as keeping one Julia session open
-- I have 57 skills, all public. My bots use the same ones
+- Agents on my laptop loaded my skills 614 times from 20 July to
+  6 December
+- Hooks start the two pull request skills
 :::
 ::: {.column width="60%"}
-```markdown
----
-name: julia-development
-description: Julia package development on a warm
-  REPL session, verifying each edit with Revise and
-  TestItemRunner rather than at the end
----
-
-Work on a warm Julia session and verify each edit
-as you make it. The cost of a fresh process is
-time-to-first-execution paid once per session, so
-keep one alive and check every change against it.
-```
+![](figures/how-skills-use.png){width="100%"
+fig-alt="Horizontal bars of how often agents loaded each of my eight most
+used skills. pre-pr-checks 100, r-development 97, stan-development 75,
+julia-development 66, pr-automate 61, lint 52, test 47, commit 41.
+Language guides are teal and workflow steps slate."}
 
 ::: {.attribution}
-[seabbs/skills](https://github.com/seabbs/skills),
-`lang-julia/skills/julia-development/SKILL.md`, excerpt · count of
-`SKILL.md` files, 6 December 2026 ·
+Skill tool calls in the Claude Code session logs on my laptop, subagents
+included, 20 July to 6 December 2026, skills from
+[seabbs/skills](https://github.com/seabbs/skills) and my dotfiles only ·
 [Willison 2026](https://simonwillison.net/2026/Nov/9/details-summary/)
 :::
 :::
 ::::
 
+<!-- CHECK: archie's session logs were not reachable (ssh timed out), so
+the count is the laptop only. 680 Skill calls in all, 614 of them to
+Sam's own skills; the rest are built-in or plugin skills such as
+dataviz. -->
+
 ## Running Claude next to my editor
 
 :::: {.columns}
 ::: {.column width="40%"}
-- Claude runs in a terminal pane beside my editor, one per project
-- From the editor I send it a line, a selection or the errors
-- It opens files in my editor
-- I review its changes in the terminal, as me rather than as the bot
+- Each project is a tmux session. One key opens a picker that jumps to
+  it, or starts it
+- A new session opens Neovim, Claude and an R or Julia console side by
+  side
+- 42 sessions were open on my laptop on 6 December. archie's appear in
+  the same picker
+- From Neovim I send Claude a location, a selection or the errors. It
+  opens files back in my Neovim
+- I read agent changes in tuicr and review pull requests in octo.nvim,
+  both a key away
 :::
 ::: {.column width="60%"}
 ```text
-<leader>at   send the cursor position, or the selection
-<leader>av   send the visual selection as text
-<leader>ax   send this buffer's diagnostics
-<leader>aq   send the quickfix list as "fix these"
-<leader>ap   pick a prompt: standards, tidy, why, ...
+tmux (prefix + key)
+  f    pick or start a project session, worktrees too
+  s    switch window in this session
+  A    a throwaway Claude in this directory
+  a    list running Claude sessions
+  v    review local changes in tuicr
+  y    triage, what needs me
 
-open-in-nvim.sh R/model.R:42     agent -> my editor
-/show-diff                       a change set in diffview
+Neovim
+  <leader>at   send cursor position or selection
+  <leader>ax   send this buffer's errors
+
+open-in-nvim.sh R/model.R:42    Claude -> my Neovim
 ```
 
 ::: {.attribution}
-[dotfiles/docs/nvim-claude.md](https://github.com/seabbs/dotfiles/blob/main/docs/nvim-claude.md)
-· [sidekick.nvim](https://github.com/folke/sidekick.nvim) ·
-[octo.nvim](https://github.com/pwntester/octo.nvim) ·
-[tuicr](https://github.com/agavra/tuicr)
+[dotfiles](https://github.com/seabbs/dotfiles) `tmux/tmux.reset.conf`,
+`scripts/sessionizer.sh`, `tmuxinator/project.yml` and
+[docs/nvim-claude.md](https://github.com/seabbs/dotfiles/blob/main/docs/nvim-claude.md)
+· session count from `tmux ls`, 6 December 2026 ·
+[tuicr](https://github.com/agavra/tuicr) ·
+[octo.nvim](https://github.com/pwntester/octo.nvim)
 :::
 :::
 ::::
 
+<!-- CHECK: 42 is one evening's snapshot of laptop tmux sessions (50
+windows, 8 running Claude). Is that typical? -->
+
 ## How my two GitHub bots run
 
 ![](figures/how-bots.png){width="80%" fig-align="center"
-fig-alt="Two pipelines. The seabbs-bot worker runs every six hours. A
+fig-alt="Two pipelines, each headed by its bot's avatar. The seabbs-bot
+worker runs every six hours. A
 cloud session with Opus reads bot-worker.md, a scan script decides that
 only Sam's tags are tasks, subagents take one task each on a branch with
 a pull request, and it reports what it did and what needs Sam. The
