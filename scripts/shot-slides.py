@@ -26,7 +26,10 @@ with sync_playwright() as p:
     page.wait_for_function("window.Reveal && Reveal.isReady()")
     n = page.evaluate("Reveal.getTotalSlides()")
     for i in range(n):
-        page.evaluate(f"Reveal.slide({i})")
+        page.evaluate(
+            f"(() => {{ const ix = Reveal.getIndices(Reveal.getSlides()[{i}]);"
+            " Reveal.slide(ix.h, ix.v, 99); })()"
+        )
         page.wait_for_timeout(400)
         page.screenshot(path=str(outdir / f"slide-{i + 1:02d}.png"))
     browser.close()
