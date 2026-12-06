@@ -228,7 +228,7 @@ Steers from the
 [AIandIDVUB talks](https://samabbott.co.uk/AIandIDVUB/prompts.html) and
 the
 [HPRU talk](https://samabbott.co.uk/HPRUNetworkAgentsandIDM/prompts.html)
-· [prompts for this talk][prompts]
+· [the brief and steers for this talk](https://github.com/seabbs/MunsterHowILLM/blob/main/notes/original-brief.md)
 :::
 :::
 ::::
