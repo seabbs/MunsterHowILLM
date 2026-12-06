@@ -3,7 +3,7 @@
 ::::: {.summary-list}
 :::: {.sitem .teal}
 [💻]{.emoji} **One setup everywhere.** One repository sets up my laptop,
-archie and the cloud. Hooks matter less as models improve
+archie and the cloud
 ::::
 :::: {.sitem .grey}
 [📚]{.emoji} **Skills.** Guides I like and my own workflow, written down

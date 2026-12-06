@@ -49,6 +49,7 @@ tmux. Is that how the phone gets in? -->
 - Agents on my laptop loaded my skills 614 times from 20 July to
   6 December
 - Hooks start the two pull request skills
+- Skills and hooks matter less as models improve
 :::
 ::: {.column width="60%"}
 ![](figures/how-skills-use.png){width="100%"
