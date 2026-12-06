@@ -28,7 +28,7 @@ format:
 :::: {.columns}
 ::: {.column width="68%"}
 1. AI agents in infectious disease modelling
-2. Four projects agents made possible
+2. Some example LLM-driven projects
 3. How I work with agents
 4. The bigger picture
 :::
@@ -84,7 +84,7 @@ Münster.
 
 {{< include _partials/hpru/08-summary.qmd >}}
 
-# 2. Four projects agents made possible
+# 2. Some example LLM-driven projects
 
 {{< include _partials/20-plan.qmd >}}
 

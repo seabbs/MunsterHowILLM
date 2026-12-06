@@ -77,7 +77,7 @@ The HPRU deck is talk one, unchanged apart from who, date and venue; its talk pl
 | Talk | Part | File | Minutes |
 |---|---|---|---|
 | 1. AI agents in infectious disease modelling | HPRU deck, unchanged, with its plan and summary | `_partials/hpru/01`–`08` | ~15 |
-| 2. Four projects agents made possible | Plan slide | `_partials/20-plan.qmd` | |
+| 2. Some example LLM-driven projects | Plan slide | `_partials/20-plan.qmd` | |
 | | chronodist | `_partials/21-chronodist.qmd` | ~4 |
 | | BDBV hub, porting between languages | `_partials/22-bdbv-porting.qmd` | ~4 |
 | | Fine-tuning a foundation model | `_partials/23-finetune.qmd` | ~4 |
