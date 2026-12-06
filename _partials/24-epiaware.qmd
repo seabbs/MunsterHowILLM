@@ -139,9 +139,13 @@ EpiAwarePackageTools.jl, 6 December 2026, links shortened
 - Each issue and pull request is labelled bot, AI-supported or human
 ::::
 :::: {.cbox .brick}
-**Not done yet**
+**What went wrong**
 
-- A fleet of agents for the whole org is designed, but not yet running
+- Agents designed a fleet of agents to look after the org. It is not
+  running yet
+- The design named four repos and an R toolchain the org does not have
+- Its tests faked the agent tool. Three faults in how the real tool was
+  called got through at once
 ::::
 :::::
 :::
@@ -164,6 +168,12 @@ GitHub search API, `org:EpiAware is:pr is:merged author:<login>`, read
 <!-- CHECK: counts include the private ComposableProbabilisticIDModels
 repo. First seabbs-bot merge in the org was 28 Jan 2026. "Others" is the
 total minus the named logins. -->
+<!-- CHECK: "What went wrong" is from EpiAwareAgents DESIGN.md errata
+box and PAIN-POINTS.md header (verified against the org 30 Jul 2026).
+DESIGN.md was committed by "Claude" on 26 Jul 2026, so "agents designed"
+is inferred from the commit author. The three faults: "the mock adapter
+cannot see any fault in how the real CLI is invoked, three shipped in
+that seam at once". -->
 <!-- CHECK: EpiAwareAgents README says "design phase, nothing here runs
 yet"; last commit 30 Jul 2026 says "make the fleet actually runnable".
 Confirm whether it runs now. -->
