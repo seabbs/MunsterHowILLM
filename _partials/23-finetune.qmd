@@ -124,49 +124,69 @@ read 6 December 2026
 :::
 ::::
 
-## What went wrong
+## How I steered the agents on fine-tuning
 
-<!-- CHECK: the cluster failures are from issue #1421 (Charlotte Holt,
-3 to 4 December 2026) and fixes #1462 and #1487. The trainer kill is
-issue #1432, fixed in #1438. Bremen is from paper/main.qmd, Results,
-"An example from the German development period"; the paper says the
-simulations later added sustained over-reporting. -->
+<!-- CHECK: the 15, 17 and 22 November steers (fixed grid with no agent
+loop tuning it to Germany, report the last checkpoint, one Snakemake
+workflow) come from the agents' notes of decisions Sam took in
+conversation, not from GitHub. The grid did change later for realism
+(#1399, 2 December); "No grid changes" (#1123) was about fixing the
+Ebola results. 3 hours against 10 minutes is a validation-loss shard on
+archie's CPU against an M4 Max (workflow/README.md); confirm the M4 Max
+figure is on its GPU. -->
 
 :::: {.columns}
 ::: {.column width="40%"}
 ::::: {.stack-grid}
-:::: {.cbox .brick}
-**Running it**
-
-- The cluster had no git, and every job checked for it first
-- A training job was killed for memory, then held a GPU idle for
-  about 12 hours
-- A training run stopped at the wrong moment needed a fix by hand
-::::
 :::: {.cbox .teal}
-**The model**
+**What I asked for**
 
-- Bremen withdrew many early reports in January 2022
-- The fine-tuned model read them as a rise, and got worse with more
-  training
-- Our simulations almost never over-reported
+- A fixed simulation grid I approve, with no agent tuning it to Germany
+- Report the last checkpoint. Never pick one on real data
+- Everything runs in one workflow
+::::
+:::: {.cbox .slate}
+**What agents did**
+
+- Found why the model failed on short Ebola release histories
+- Listed where the paper no longer matched the code, for me to decide
+- Moved scoring to a GPU. About 3 hours became about 10 minutes
+::::
+:::: {.cbox .brick}
+**Where I said no**
+
+- Changing the grid to fix the Ebola results
+- Imputing weekly releases for Ebola
 ::::
 :::::
 :::
 ::: {.column width="60%"}
-![](figures/finetune-bremen.png){width="85%" fig-align="center"
-fig-alt="Bremen hospitalisations as a 7-day sum. The fine-tuned model's
-nowcast on 12 January 2022 is 350, with a dashed line up to its 90%
-upper bound of 850. The final count is about 120."}
+![](figures/finetune-steers.png){width="100%"
+fig-alt="Nine steers from 15 November to 5 December 2026, coloured by
+kind. Design, a fixed simulation grid I approve with no agent tuning
+it, report the last checkpoint and never pick on real data, validation
+simulations and a true held-out set, one workflow with no side scripts,
+and check Chronos-2's claim that it learns how places relate. Said no,
+no grid changes to fix the Ebola results, and drop the imputed weekly
+releases. Compute, score checkpoints on the GPU, and scoring is bursty
+so do not hold a GPU for it."}
+
+::: {.steers}
+"No grid changes" ·
+"Remove all work on this from main and close the investigation" ·
+"Scoring is bursty so we don't need to sit on the GPU?"
+:::
 
 ::: {.attribution}
 [bdbv-hub-modelling](https://github.com/seabbs/bdbv-hub-modelling)
-issues [#1421](https://github.com/seabbs/bdbv-hub-modelling/issues/1421)
-and [#1432](https://github.com/seabbs/bdbv-hub-modelling/issues/1432),
-PRs [#1462](https://github.com/seabbs/bdbv-hub-modelling/pull/1462),
-[#1487](https://github.com/seabbs/bdbv-hub-modelling/pull/1487) and
-[#1438](https://github.com/seabbs/bdbv-hub-modelling/pull/1438) ·
-`paper/main.qmd`, read 6 December 2026
+issues [#408](https://github.com/seabbs/bdbv-hub-modelling/issues/408),
+[#1114](https://github.com/seabbs/bdbv-hub-modelling/issues/1114),
+[#1123](https://github.com/seabbs/bdbv-hub-modelling/issues/1123),
+[#1141](https://github.com/seabbs/bdbv-hub-modelling/issues/1141) and
+pull requests
+[#1277](https://github.com/seabbs/bdbv-hub-modelling/pull/1277),
+[#1496](https://github.com/seabbs/bdbv-hub-modelling/pull/1496),
+read 6 December 2026
 :::
 :::
 ::::
