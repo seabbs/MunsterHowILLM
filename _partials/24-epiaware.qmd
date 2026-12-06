@@ -6,8 +6,7 @@
 :::: {.cbox .teal}
 **What it is**
 
-- A Julia ecosystem for infectious disease modelling, built from small
-  parts
+- A Julia ecosystem for infectious disease modelling
 - Delays, censoring, reparameterisation and scoring each get their own
   package
 - You assemble the model you need

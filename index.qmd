@@ -1,16 +1,18 @@
 ---
-title: "AI agents in infectious disease modelling"
-subtitle: "Health Analytics and Modelling HPRU network"
+title: "How I am LLM"
+subtitle: >-
+  Four short talks on AI agents in research. Institute of Epidemiology and
+  Social Medicine and IMMIDD, University of Münster
 description: >-
-  What infectious disease modelling is and is used for, what an agent is,
-  where agents can be used in modelling, the challenges, and how to
-  collaborate when agents write the code.
+  How I use generative AI and coding agents in infectious disease
+  modelling. What works, what does not, how I set it up, and where to
+  start.
 page-layout: full
 ---
 
 ::: {.session-meta}
-Health Analytics and Modelling HPRU network · 3 November 2026 ·
-15 minutes plus 5 for questions · Sam Abbott and Sebastian Funk
+Institute of Epidemiology and Social Medicine and IMMIDD, University of
+Münster · 7 December 2026 · 45 minutes plus discussion · Sam Abbott
 :::
 
 ::: {.title-banner}
@@ -21,8 +23,6 @@ fitted epidemic curve."}
 :::
 
 [Slides](slides.qmd){.btn .btn-primary}
-[Prompts](prompts.qmd){.btn .btn-outline-primary}
-[Video](video.qmd){.btn .btn-outline-primary}
 
 :::: {.talk-body}
 ::: {.talk-main}
@@ -30,12 +30,12 @@ fitted epidemic curve."}
 ## Abstract
 
 ::: {.abstract}
-Infectious disease models are parsimonious representations of what we know about a mechanism, such as transmission, and how we observe it, built to answer a specific question.
-AI agents, the language models behind chatbots like ChatGPT set up to use software tools, can now do many of the tasks we used to give early career researchers.
-In our recent work, including our model of the 2026 Ebola outbreak in the Democratic Republic of the Congo, they have read data, implemented and optimised models, built the checks around them and reviewed code.
-The question is how we use the time this frees.
-Agents also push towards complex code that is hard to review, and make mistakes a person would not, which can be hard to spot.
-Collaborating when agents write the code is hard, and training, cost, equity and access to confidential data are all open questions.
+I was asked how I use generative AI in my day-to-day research, with practical examples of what works, what does not, and how I set up my workflows.
+This is four short talks.
+The first is on AI agents in infectious disease modelling: what they can do, what goes wrong, and how we collaborate when agents write the code.
+The second covers four projects agents made possible, from extending a package over a weekend to porting models between languages for an Ebola forecasting hub.
+The third is how I work: my bot accounts, review bot, skills and prompts, everyday tasks, and working with an early career researcher.
+The last steps back, to what mathematicians have said about AI in their field, and to where I would start and where I would be careful.
 :::
 
 :::
@@ -46,12 +46,20 @@ Collaborating when agents write the code is hard, and training, cost, equity and
 
 - [How I LLM][howillm].
   What coding agents do and do not do in a research workflow.
+- [AI agents in infectious disease modelling][hpru].
+  The HPRU network talk that is talk one here.
+- [Modelling and AI, Brussels 2026][vub].
+  Two talks, a panel and a research exchange on modelling and AI.
 - [A workflow for infectious disease modelling][workflow].
   The workflow the agents are asked to follow.
-- [Prompts](prompts.qmd).
-  The brief and steers that built these slides.
-- [Video of the build](video.qmd).
-  The finished slides beside a replay of how they were made.
+- [chronodist][chronodist].
+  The package from talk two.
+- [BDBV hub modelling][bdbv-hub].
+  Our forecasts for the Ebola forecasting hub.
+- [EpiAware][epiaware].
+  Composable infectious disease modelling in Julia, with agent tooling.
+- [My skills][skills].
+  The skills my agents use.
 
 :::
 ::::
@@ -115,3 +123,7 @@ If you have any ideas, please get in touch at
 [epinow2]: https://epiforecasts.io/EpiNow2/
 [epinowcast]: https://www.epinowcast.org/
 [epiaware]: https://epiaware.org
+[hpru]: https://samabbott.co.uk/HPRUNetworkAgentsandIDM/
+[chronodist]: https://github.com/seabbs/chronodist
+[bdbv-hub]: https://samabbott.co.uk/bdbv-hub-modelling/
+[skills]: https://github.com/seabbs/skills

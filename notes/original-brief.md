@@ -112,3 +112,5 @@ Later steers:
 So the early career researcher slides move into `23-finetune.qmd` and `32-ecr.qmd` leaves the deck.
 The talk 2 summary notes that its projects are unfunded side projects made possible by heavy LLM use, and asks whether they should be.
 Talk 4 picks the question up.
+
+Later steer: drop the maths and AI aside. Talk 4 is the main themes plus the unfunded side-project question.

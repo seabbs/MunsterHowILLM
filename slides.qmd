@@ -108,8 +108,6 @@ Münster.
 
 {{< include _partials/40-plan.qmd >}}
 
-{{< include _partials/41-maths.qmd >}}
-
 {{< include _partials/42-themes.qmd >}}
 
 {{< include _partials/49-summary.qmd >}}

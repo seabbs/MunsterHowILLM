@@ -1,3 +1,20 @@
-## TODO 49-summary
+## Summary
 
-Placeholder.
+::::: {.summary-list}
+:::: {.sitem .teal}
+[🧮]{.emoji} **Mathematicians share our worries.** Work that is hard to
+check, benchmarks over values, hype and credit
+::::
+:::: {.sitem .slate}
+[🧰]{.emoji} **Where to start.** Small, checkable tasks, with the rules
+written down
+::::
+:::: {.sitem .brick}
+[👀]{.emoji} **Where to be careful.** Plausible but wrong output, and who
+answers for it
+::::
+:::: {.sitem .grey}
+[❓]{.emoji} **What is left for us.** The question, the judgement and the
+trust
+::::
+:::::
