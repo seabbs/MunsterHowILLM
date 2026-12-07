@@ -161,8 +161,9 @@ figure is on its GPU. -->
 :::: {.cbox .brick}
 **Where I said no to the agents**
 
-- Changing the grid to fix the Ebola results
-- Imputing weekly releases for Ebola
+- Making the simulated grid exactly like our test scenarios
+- When we hit problems, cheating by using another nowcasting method,
+  dropping delays or otherwise simplifying the problem
 ::::
 :::::
 :::
