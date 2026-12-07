@@ -70,10 +70,11 @@ in talk 1
 - Discussing ideas, and working out which are good
 :::
 ::: {.column width="50%"}
-::: {.callout-important}
-## An open question
-What is ours, and what is only not yet automated?
-:::
+![](figures/what-is-left.png){width="100%"
+fig-alt="My photo on the left and my two bots on the right, each with
+arrows to four tasks in the middle: choosing the question, is the model
+fit for use, right-looking but wrong, and which ideas are good. I ask
+mine? The bots ask ours next?"}
 
 ::: {.attribution}
 Adapted from [How I LLM](https://samabbott.co.uk/how-I-llm)
