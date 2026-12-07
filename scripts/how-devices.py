@@ -70,7 +70,7 @@ places = [
     (1, 44, "Laptop", "Mac setup script,\nlaunchd jobs", slate,
      ["sam.jpg"]),
     (88, 44, "archie", "always-on Linux box,\ncron, tmux sessions",
-     slate, ["seabbs-review-bot.jpg"]),
+     slate, ["seabbs-bot.jpg"]),
     (1, 2, "Cloud sessions", "clone the repository,\nread a prompt file",
      slate, ["seabbs-bot.jpg", "seabbs-review-bot.jpg"]),
     (88, 2, "Phone", "reaches archie over\na private network", muted,

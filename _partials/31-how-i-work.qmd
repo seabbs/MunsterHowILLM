@@ -6,13 +6,10 @@
   second one
 - A script links it into place on my laptop and on archie, an always-on
   Linux machine. Daily jobs keep both up to date
-- The bots run on archie and in cloud sessions that clone the same
-  repository
+- seabbs-bot runs on archie. The review bot runs in cloud sessions that
+  clone the same repository
 - Instruction files mostly link to docs written for people, as in the
   EpiAware example. Mine add habits such as writing style
-- Hooks are scripts that run before or after an agent action. One blocks
-  a pull request until the checks have run. They matter less as models
-  improve
 :::
 ::: {.column width="60%"}
 ![](figures/how-devices.png){width="100%"
@@ -20,11 +17,11 @@ fig-alt="The seabbs/dotfiles repository in the centre holds CLAUDE.md,
 settings, hooks, commands, setup scripts and the bot prompts and scripts,
 with seabbs/skills alongside. Arrows lead to the laptop, with a Mac setup
 script and launchd jobs; to archie, an always-on Linux box with cron and
-tmux sessions, where the review bot also runs; and to cloud sessions,
-which clone the repository and read a prompt file, where seabbs-bot and
-the review bot run. A dashed arrow leads from the phone to archie over a
-private network. Sam's photo sits by the laptop and phone, the bot
-avatars where the bots run."}
+tmux sessions, where seabbs-bot runs; and to cloud sessions, which
+clone the repository and read a prompt file, where the bots also run.
+A dashed arrow leads from the phone to archie over a private network.
+Sam's photo sits by the laptop and phone, the bot avatars where the bots
+run."}
 
 ::: {.attribution}
 [seabbs/dotfiles](https://github.com/seabbs/dotfiles) `claude/link.sh`,
@@ -71,6 +68,46 @@ included, 20 July to 6 December 2026, skills from
 the count is the laptop only. 680 Skill calls in all, 614 of them to
 Sam's own skills; the rest are built-in or plugin skills such as
 dataviz. -->
+
+## Hooks that run around agent actions
+
+:::: {.columns}
+::: {.column width="45%"}
+::::: {.stack-grid}
+:::: {.cbox .teal}
+**What they are**
+
+- Scripts that run before or after an agent action, such as a command
+  or a new session
+- They can block the action, or add a note the agent reads next
+::::
+:::: {.cbox .brick}
+**How much they matter**
+
+- Still useful, but they matter less as models improve
+::::
+:::::
+:::
+::: {.column width="55%"}
+:::: {.cbox .slate}
+**The hooks I use**
+
+- **Before a pull request**: blocked until a subagent has run the tests
+  and checks
+- **Before a commit**: a reminder to run the tests and formatters
+- **After a push**: start a background agent that watches the checks and
+  review comments
+- **Before heavy work**: hold builds and new subagents when a shared
+  machine is overloaded
+- **On every event**: record what each session is doing
+::::
+
+::: {.attribution}
+[seabbs/dotfiles](https://github.com/seabbs/dotfiles)
+`claude/settings.json` and `claude/hooks/`, read 7 December 2026
+:::
+:::
+::::
 
 ## Running Claude next to my editor
 
@@ -126,8 +163,7 @@ worker runs every six hours. A
 cloud session with Opus reads bot-worker.md, a scan script decides that
 only Sam's tags are tasks, subagents take one task each on a branch with
 a pull request, and it reports what it did and what needs Sam. The
-seabbs-review-bot runs hourly in the cloud and every five minutes on
-archie. A Sonnet driver reads
+seabbs-review-bot runs hourly in the cloud. A Sonnet driver reads
 bot-reviewer.md, review-bot.sh applies gates in bash and picks the pull
 requests, a Sonnet reviewer with read-only tools and no token reads each
 one inside a bwrap sandbox, and the script posts as the app after the
