@@ -20,7 +20,6 @@ elsewhere (BDBVHubRenewal?). No start date is given on the slide. -->
 :::: {.cbox .slate}
 **What we did**
 
-- These models were not trained on reporting delays
 - We simulate outbreaks, and how they are reported, with
   [our PyRenew port](#porting-our-models-into-cdcs-pyrenew) from
   the hub
@@ -218,7 +217,7 @@ read 6 December 2026
 - That is now for a machine guided by someone with more domain
   expertise
 - A student guiding the agents is less efficient. With a less clear
-  picture of the result, they are more easily steered by the model
+  picture of the result, they are more likely to be steered by the model
 ::::
 :::: {.cbox .brick}
 **The hard parts**

@@ -23,23 +23,28 @@ OUT = OUT / "finetune-steers.png"
 # (kind, date, label)
 STEERS = [
     ("Design", date(2026, 11, 15),
-     "A fixed simulation grid I approve, no agent tuning it"),
+     "Simulated outbreaks, fixed once I approved them"),
     ("Design", date(2026, 11, 17),
-     "Report the last checkpoint, never pick on real data"),
+     "Report the final model, not one picked on real data"),
     ("Design", date(2026, 11, 19),
-     "Validation simulations and a true held-out set"),
-    ("Design", date(2026, 11, 22), "One workflow, no side scripts"),
+     "Test on simulations held back from training"),
+    ("Design", date(2026, 11, 22), "Run everything in one workflow"),
     ("Said no", date(2026, 11, 25),
-     "No grid changes to fix the Ebola results"),
+     "Don't change the simulations to fit the Ebola data"),
     ("Said no", date(2026, 11, 25),
-     "Drop the imputed weekly releases"),
-    ("Compute", date(2026, 11, 25), "Score checkpoints on the GPU"),
+     "Don't fill in missing weekly Ebola data"),
+    ("Compute", date(2026, 11, 25), "Score the models on a GPU"),
     ("Design", date(2026, 11, 27),
-     "Check Chronos-2's claim it learns how places relate"),
+     "Test whether Chronos-2 learns how places relate"),
     ("Compute", date(2026, 12, 5),
-     "Scoring is bursty, do not hold a GPU for it"),
+     "Don't keep a GPU booked for scoring"),
 ]
 COLOURS = {"Design": TEAL, "Compute": SLATE, "Said no": BRICK}
+NAMES = {
+    "Design": "Study design",
+    "Compute": "Computing",
+    "Said no": "Where I said no",
+}
 
 fig, ax = plt.subplots(figsize=(12, 6.2))
 for i, (kind, day, label) in enumerate(STEERS):
@@ -51,7 +56,7 @@ for i, (kind, day, label) in enumerate(STEERS):
             ha="right" if late else "left", va="center", fontsize=14,
             color="#222222")
 for kind, colour in COLOURS.items():
-    ax.scatter([], [], s=120, color=colour, label=kind)
+    ax.scatter([], [], s=120, color=colour, label=NAMES[kind])
 ax.legend(loc="upper right", frameon=False, fontsize=14)
 
 ax.set_ylim(-0.7, len(STEERS) - 0.3)
