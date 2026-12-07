@@ -59,35 +59,31 @@ gloss; confirm Sam is happy with it. -->
 :::: {.cbox .brick}
 **The problem**
 
-- Fitting a model needs its gradient, how the fit changes with each
-  parameter
-- Custom gradients make models much faster, but writing them by hand
-  is slow
-- Hand-written gradients are not modular, so they are hard to share,
-  and they need expertise
+- Fitting a model needs its gradient
+- Custom gradients make models much faster. By hand they are slow to
+  write, hard to share and need expertise
+- With LLMs, writing them is now easy
 ::::
 :::: {.cbox .slate}
 **How agents help**
 
-- I set the design and a speed target before a holiday in Japan
-- Agents then worked to the target for three weeks, run from my phone on
+- I agreed the API design and metrics to optimise against before a
+  holiday in Japan
+- Agents then worked to those metrics for three weeks, run from my phone on
   trains
-- With LLMs, writing custom gradients is now easy
-- Its gradients are 2.6 to 3.7 times faster than standard automatic ones
+- Its gradients are 2.6 to 3.7 times faster than automatic ones
 ::::
 :::: {.cbox .grey}
 **Where it is now**
 
 - A fast, flexible tool for writing these models
-- The code is close to a black box. It is tested against code that is
-  not, such as simple loops, our other packages and numerical gradients
-- Kept up the way we keep up
-  [EpiNow2](#how-we-use-agents-to-develop-epinow2)
+- The code is close to a black box, so we test it against simple loops
+  and numerical gradients
 ::::
 :::::
 :::
 ::: {.column width="60%"}
-![](figures/recurrences-japan.png){width="100%"
+![](figures/recurrences-japan.png){width="92%" fig-align="center"
 fig-alt="A map of Japan with a dashed line along the main rail corridor
 from Sapporo in the north to Nagasaki in the south west. An inset gives
 changes merged each day from 30 September to 28 October 2026, Japan
@@ -154,7 +150,6 @@ closed-form analytical results found, so those are left out. -->
 **Checks on each change**
 
 - Automatic checks, then an agent review, then a person
-- Useful, but they matter less as the models improve
 ::::
 :::::
 :::
