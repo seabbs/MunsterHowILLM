@@ -61,7 +61,9 @@ gloss; confirm Sam is happy with it. -->
 
 - Fitting a model needs its gradient, how the fit changes with each
   parameter
-- We wrote these by hand. That is slow and easy to get wrong
+- Writing gradients by hand is slow and easy to get wrong
+- Hand-written code is not modular, so it is hard to share
+- Others may not have the expertise to write it
 ::::
 :::: {.cbox .slate}
 **How agents help**
