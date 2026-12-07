@@ -211,8 +211,8 @@ data to 25 October 2026
 **Why it matters**
 
 - It builds on existing expertise
-- The first paper was by non-domain experts, and domain experts caught
-  what it missed
+- The first paper was by non-domain experts
+- It made several mistakes, which domain experts caught
 - My guess is few groups could run 207,500 candidate models
 ::::
 :::::
