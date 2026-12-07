@@ -149,7 +149,8 @@ closed-form analytical results found, so those are left out. -->
 :::: {.cbox .brick}
 **Checks on each change**
 
-- Automatic checks, then an agent review, then a person
+- Automatic checks, then an agent review, then a person or an agent
+  merges
 ::::
 :::::
 :::
@@ -187,7 +188,6 @@ the kit's self-drift workflow and how it is used; confirm. -->
 ::: {.column width="40%"}
 - Each package has an `AGENTS.md` file that agents read first
 - It only links to our docs and conventions
-- It does not try to control the agent
 - Every package gets the same file
 :::
 ::: {.column width="60%"}
@@ -226,11 +226,12 @@ EpiAwarePackageTools.jl, 6 December 2026, links shortened
 - People set the design, approve changes and bring expertise
 ::::
 :::: {.cbox .slate}
-**A twilight factory**
+**Twilight and dark factories**
 
-- Mollick's term for agents that "do the work but reach out to people
-  along the way"
+- Mollick's terms. In a twilight factory agents "do the work but reach
+  out to people along the way"
 - In a dark factory nobody needs to "turn the lights on"
+- Our packages run as both
 ::::
 :::::
 :::
@@ -247,11 +248,12 @@ EpiAwarePackageTools.jl, 6 December 2026, links shortened
 - **EpiAware**: a twilight factory with shared skills and standards
 ::::
 
-![](figures/epiaware-prs.png){height="300px" fig-align="center"
-fig-alt="Horizontal bars of merged pull requests across the EpiAware
-org, September 2024 to December 2026. seabbs-bot, my agents, 1,736.
-Dependabot 295. seabbs, me, 222. sbfnk-bot, Seb's agents, 56. GitHub
-Actions 54. Others 25. sbfnk, Seb, 14."}
+![](figures/epiaware-workflows.png){width="100%"
+fig-alt="Two workflows for a change. Twilight factory: an agent opens a
+pull request, tests run, a review agent checks it, then a person reviews
+and merges. Dark factory: an agent opens a pull request, tests and a
+review agent run, the agent merges, and I steer by reading the docs and
+main."}
 
 ::: {.attribution}
 Mollick 2026, [The Organizational AI
