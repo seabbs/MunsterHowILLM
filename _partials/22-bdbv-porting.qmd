@@ -199,20 +199,15 @@ recent maximum (#895, 24 Nov), then plausibility made warn-only (#1024,
 :::::
 :::
 ::: {.column width="55%"}
-![](figures/bdbv-porting-chain.png){width="100%"
-fig-alt="Five candidate models, most to least complex, each passing down
-to the next if it fails: the renewal model informed by BVDOutbreakSize,
-the renewal model fitted to each province on its own, the renewal model
-of health zones, a random walk from a baseline nowcast, and a random
-walk. Each points into a box of checks, hub format and fit converged,
-with a note that plausibility only warns and I read it in the pull
-request. The first to pass is submitted."}
+![](figures/bdbv-our-forecasts.png){width="100%"
+fig-alt="Our nowcast and forecast plot for the DRC at the 22 November
+release. Black points are reported weekly cases. Six models, randomwalk,
+foundation, randomwalknowcast, renewal, renewalbvd and renewalsp, each
+show a median line and shaded intervals from late October into December."}
 
 ::: {.attribution}
-[bdbv-hub-modelling](https://github.com/seabbs/bdbv-hub-modelling)
-issues #17 and #18, pull requests #884, #895 and #1024, and git log ·
-[seabbs-renewal](https://github.com/InsightNet-US/BDBV-Modeling-Hub/blob/main/model-metadata/seabbs-renewal.yml)
-metadata
+[bdbv-hub-modelling nowcast page](https://samabbott.co.uk/bdbv-hub-modelling/nowcast/),
+7 December 2026
 :::
 :::
 ::::

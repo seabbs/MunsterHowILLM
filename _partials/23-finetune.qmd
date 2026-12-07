@@ -14,6 +14,8 @@ elsewhere (BDBVHubRenewal?). No start date is given on the slide. -->
 - A foundation model is a neural network trained on very many time
   series. It forecasts new ones with no setup
 - Fine-tuning trains it further on data from your problem
+- Chronos-2 can take other series as covariates, such as reporting
+  delays
 ::::
 :::: {.cbox .slate}
 **What we did**
@@ -31,6 +33,7 @@ elsewhere (BDBVHubRenewal?). No start date is given on the slide. -->
 
 - Foundation models were turning up in forecasting hubs
 - Mostly used zero-shot, or fed by improvised nowcasts
+- No one appeared to be passing reporting delays to these models
 ::::
 :::: {.cbox .grey}
 **Where it came from**
@@ -140,19 +143,23 @@ figure is on its GPU. -->
 :::: {.cbox .teal}
 **What I asked for**
 
-- A fixed simulation grid I approve, with no agent tuning it to Germany
-- Report the last checkpoint. Never pick one on real data
+- A grid of simulated outbreaks from our epinowcast port in PyRenew,
+  fixed once I approved it and never tuned to the German data
+- Compare with the zero-shot model, with and without delays, and with a
+  simple nowcast adjustment
 - Everything runs in one workflow
 ::::
 :::: {.cbox .slate}
 **What agents did**
 
-- Found why the model failed on short Ebola release histories
-- Listed where the paper no longer matched the code, for me to decide
-- Moved scoring to a GPU. About 3 hours became about 10 minutes
+- Implemented all of it: simulation, fine-tuning, scoring and reports
+- Reviewed our paper plan against the code, again and again, and fixed
+  where they drifted apart
+- Optimised fine-tuning and scoring on a GPU. Scoring went from about 3
+  hours to about 10 minutes
 ::::
 :::: {.cbox .brick}
-**Where I said no**
+**Where I said no to the agents**
 
 - Changing the grid to fix the Ebola results
 - Imputing weekly releases for Ebola
