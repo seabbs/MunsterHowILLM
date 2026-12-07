@@ -1,5 +1,5 @@
 #!/usr/bin/env -S uv run --with matplotlib --script
-"""Twilight and dark factory workflows for a change to an EpiAware package.
+"""Person in the loop, twilight and dark factory workflows for a change to an EpiAware package.
 
 Shares its style with scripts/agents-time.py.
 
@@ -19,10 +19,10 @@ out = Path(__file__).resolve().parent.parent / "figures" / "epiaware-workflows.p
 teal, slate, brick = "#1f6f8b", "#4a5899", "#b5432f"
 ink, muted, light, pale = "#333333", "#6b7280", "#e8f1f5", "#eef0f7"
 plt.rcParams.update({"font.size": 15, "font.family": "DejaVu Sans"})
-fig, ax = plt.subplots(figsize=(11, 3.2), dpi=200)
+fig, ax = plt.subplots(figsize=(11, 4.6), dpi=200)
 fig.subplots_adjust(0, 0, 1, 1)
 ax.set_xlim(0, 110)
-ax.set_ylim(-14, 14)
+ax.set_ylim(-14, 28)
 ax.set_aspect("equal")
 ax.axis("off")
 
@@ -49,6 +49,9 @@ def arrow(p0, p1, color, lw=3, rad=0.0):
 
 # Two ways a change reaches main.
 flows = [
+    ("Person in\nthe loop", 15, 27,
+     ["I scope a feature\nwith an agent", "Agent writes it,\nI check as it goes",
+      "Tests and\nreview agent", "I review\nand merge"]),
     ("Twilight\nfactory", 1, 13,
      ["Agent opens a\npull request", "Tests, AD, JET,\nformat, docs",
       "Review agent", "Person reviews\nand merges"]),
