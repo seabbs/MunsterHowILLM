@@ -192,10 +192,9 @@ recent maximum (#895, 24 Nov), then plausibility made warn-only (#1024,
 :::: {.cbox .brick}
 **The checks before submitting**
 
-- Checks against recent counts were hard to set for small counts. They
-  now only warn, and I read them
-- We submit $R_t$, the reproduction number, and recommend nobody uses it.
-  It comes from onsets the hub filled in
+- I look at plots of the forecasts each week
+- I read through summary statistics across locations
+- I ask an LLM about anything that looks unusual
 ::::
 :::::
 :::
