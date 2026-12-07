@@ -32,7 +32,22 @@ joint model submitted to its first round as epiforecasts-renewal from
 :::::
 :::
 ::: {.column width="60%"}
-![](figures/bdbv-porting-timeline.png){width="100%"
+![](figures/bdbv-hub-dashboard.png){width="100%"
+fig-alt="The BDBV Modeling Hub dashboard on 7 December 2026. Left, weekly
+confirmed cases for the DRC with the ensemble nowcast and forecast. Right,
+a map of median forecast cases by province. Twelve models are listed,
+including seabbs-renewal, seabbs-rwnowcast and seabbs-foundation."}
+
+::: {.attribution}
+[BDBV Modeling Hub dashboard](https://insightnet-us.github.io/BDBV-Modeling-Hub-Dashboard/),
+7 December 2026
+:::
+:::
+::::
+
+## How we got from the new target to our submissions
+
+![](figures/bdbv-porting-timeline.png){width="85%"
 fig-alt="A timeline with evenly spaced events. 19 October, the hub opens
 a nowcasting round. 26 October, we ask the hub about imputation.
 27 October, first commit and the PyRenew model. 28 October, epinowcast
@@ -46,8 +61,6 @@ README and commit history ·
 [bdbv-hub-modelling](https://github.com/seabbs/bdbv-hub-modelling) git log,
 read 6 December 2026
 :::
-:::
-::::
 
 ## Porting our models into CDC's PyRenew
 
@@ -61,8 +74,9 @@ PyRenew code came in as "Sync the PyRenew model code from the prototype"
 :::: {.cbox .teal}
 **The idea**
 
-- PyRenew is CDC's Python package for renewal models
-- An institute could keep one code base and port in any method it wants
+- PyRenew is the Python package for renewal models from the US Centers
+  for Disease Control and Prevention (CDC)
+- Can an institute keep one code base and port in any method it wants?
 ::::
 :::: {.cbox .slate}
 **What we ported**

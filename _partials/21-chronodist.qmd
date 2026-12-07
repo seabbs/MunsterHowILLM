@@ -13,6 +13,8 @@
 :::: {.cbox .slate}
 **What we talked about**
 
+- Estimate the curve of onset dates with the delays, instead of a flat
+  prior
 - Sum over the possible true dates instead of sampling them
 - Build it on epidist, our delay package, so delays can vary with
   covariates
@@ -21,13 +23,19 @@
 :::: {.cbox .brick}
 **The problem**
 
-- No one had time to try them
+- No one had capacity to investigate these ideas
 ::::
 :::::
 <!-- CHECK: "we talked about" is Sam's account of conversations with the
-chronofix authors. Confirm these three are the ideas discussed. -->
+chronofix authors. Confirm these four are the ideas discussed. -->
 :::
 ::: {.column width="58%"}
+![](figures/chronofix-what.png){width="100%"
+fig-alt="Left, four people in a line list, each with onset and hospital
+admission dates. One admission date is wrong, with an arrow moving it to
+its estimate. One admission date is missing and is filled in. Right, the
+estimated onset to admission delay with draws showing its uncertainty."}
+
 ![](figures/chronodist-vs-chronofix.png){width="100%"
 fig-alt="Two panels compare one person's onset and hospital admission.
 In chronofix the true times are continuous and sampled, the prior on
@@ -49,6 +57,9 @@ Figure from
 
 ## Building chronodist over a weekend whilst I was at the allotment
 
+![](figures/chronodist-logo.png){.absolute top="-20" right="0" width="110"
+fig-alt="chronodist hex logo"}
+
 :::: {.columns}
 ::: {.column width="40%"}
 ::::: {.stack-grid}
@@ -56,19 +67,19 @@ Figure from
 **What agents built**
 
 - chronodist, an R package built on epidist
-- All three ideas were in the first model, on Friday afternoon
+- The first model ran on Friday afternoon
 - The rest of the weekend went on checks, speed and documentation
 ::::
 :::: {.cbox .slate}
 **What it adds**
 
-- A smooth prior on onset dates, for less bias when cases rise or fall
+- All four ideas we talked about, in one model
 - Articles comparing it with chronofix
 ::::
 :::: {.cbox .brick}
 **By Sunday night**
 
-- 117 changes merged since Friday afternoon
+- 131 changes merged since Friday afternoon
 - About 4,800 lines of R and 2,600 of Stan, with 204 tests
 ::::
 :::::
@@ -79,7 +90,7 @@ also ran overnight (agents working unattended). Confirm framing. -->
 ![](figures/chronodist-weekend.png){width="100%"
 fig-alt="Merged chronodist pull requests over time from Friday 4 December
 2026 at 16:00 to midnight on Sunday, with nights shaded. The count rises
-in steps to 117. Marked points are the first model, with all three ideas,
+in steps to 131. Marked points are the first model,
 on Friday afternoon, the comparison with chronofix on Ebola on Friday
 evening, speed measured against chronofix and the smooth prior on onset
 dates on Saturday, and real-time fits checked against final data on
@@ -99,10 +110,12 @@ seabbs-bot, UK time
 ::: {.column width="42%"}
 ::::: {.stack-grid}
 :::: {.cbox .teal}
-**What we checked**
+**What was the result?**
 
 - Both fitted to the West African Ebola line list
-- The fits agree on most delays
+- The fits agree on most delays when both use the same settings
+- chronofix's flat prior on onset dates biases imputed dates when cases
+  rise or fall
 - 2 to 9 times faster than chronofix with default settings
 - 37 to 243 times faster when set up like chronofix
 ::::
@@ -111,7 +124,8 @@ seabbs-bot, UK time
 
 - Until Saturday night a bug made the share of wrong dates look too low
 - The documentation claimed more than the analyses showed. We cut it back
-- My review changed how the Ebola comparison is framed
+- My review added a fit of chronodist with chronofix's settings, so the
+  Ebola comparison is like for like
 ::::
 :::::
 <!-- CHECK: has chronodist been shared with Ed Knock and Rebecca Nash?
@@ -155,22 +169,18 @@ chronodist [#149](https://github.com/seabbs/chronodist/issues/149),
 :::: {.cbox .teal}
 **What I asked for**
 
-- Orders of magnitude faster than chronofix, not 2 to 4 times
+- Marginalise the true dates, and compute only unique events, as had
+  worked so well in epidist
 - Reuse epidist and the analytical solutions in primarycensored
-- Compute each delay once and look it up, grouping rows that match
+- Follow the epidist approach, with formulas for every model component
 ::::
 :::: {.cbox .slate}
-**What agents did**
+**How they worked**
 
-- Summed in closed form, 14 times faster per step
-- About 100 times chronofix's effective samples per second
-- Kept checking my questions against benchmarks
-::::
-:::: {.cbox .brick}
-**Where they pushed back**
-
-- C++ functions gained 10 to 15%, not worth the extra code
-- A fast path I suggested would have helped no Ebola cases
+- One pull request per change, 144 in all
+- seabbs-review-bot reviewed them, and agents fixed what it found
+- Benchmarks and tests ran before each merge
+- I steered through comments on issues and pull requests
 ::::
 :::::
 <!-- CHECK: "What I asked for" is from Sam's steer relayed by seabbs-bot

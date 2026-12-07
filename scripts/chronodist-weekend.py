@@ -47,7 +47,7 @@ at = {n: (t, i + 1) for i, (t, n) in enumerate(merged)}
 # notes mark what came after it.
 at[0] = (datetime(2026, 12, 4, 16, 37, tzinfo=utc), 0)
 notes = [
-    (0, "First model:\nall three ideas", (8, 62)),
+    (0, "First model", (8, 62)),
     (25, "Compared with\nchronofix on Ebola", (-10, 112)),
     (74, "Speed measured\nagainst chronofix", (-10, 115)),
     (89, "Smooth prior on\nonset dates", (20, -30)),
