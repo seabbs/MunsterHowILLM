@@ -61,9 +61,10 @@ gloss; confirm Sam is happy with it. -->
 
 - Fitting a model needs its gradient, how the fit changes with each
   parameter
-- Writing gradients by hand is slow and easy to get wrong
-- Hand-written code is not modular, so it is hard to share
-- Others may not have the expertise to write it
+- Custom gradients make models much faster, but writing them by hand
+  is slow
+- Hand-written gradients are not modular, so they are hard to share,
+  and they need expertise
 ::::
 :::: {.cbox .slate}
 **How agents help**
@@ -71,7 +72,8 @@ gloss; confirm Sam is happy with it. -->
 - I set the design and a speed target before a holiday in Japan
 - Agents then worked to the target for three weeks, run from my phone on
   trains
-- Its gradients now beat our hand-written ones in 18 of 22 models
+- With LLMs, writing custom gradients is now easy
+- Its gradients are 2.6 to 3.7 times faster than standard automatic ones
 ::::
 :::: {.cbox .grey}
 **Where it is now**
