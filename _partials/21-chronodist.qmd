@@ -1,5 +1,8 @@
 ## Ideas for improving chronofix
 
+![](figures/logo-epidist.png){.absolute top="-20" right="0" width="110"
+fig-alt="epidist hex logo"}
+
 :::: {.columns}
 ::: {.column width="42%"}
 ::::: {.stack-grid}

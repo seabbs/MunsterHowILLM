@@ -1,5 +1,8 @@
 ## How we use agents to develop EpiAware
 
+![](figures/logo-epiaware.png){.absolute top="-20" right="0" width="110"
+fig-alt="EpiAware hex logo"}
+
 :::: {.columns}
 ::: {.column width="40%"}
 ::::: {.stack-grid}
@@ -46,6 +49,9 @@ left out). -->
 gloss; confirm Sam is happy with it. -->
 
 ## How we used agents to develop ComposableRecurrences
+
+![](figures/logo-composablerecurrences.png){.absolute top="-20" right="0" width="110"
+fig-alt="ComposableRecurrences.jl hex logo"}
 
 :::: {.columns}
 ::: {.column width="40%"}
@@ -129,6 +135,9 @@ which is checked against central differences (test/ad/checks.jl). No
 closed-form analytical results found, so those are left out. -->
 
 ## A shared package of standards and checks
+
+![](figures/logo-epiawarepackagetools.png){.absolute top="-20" right="0" width="110"
+fig-alt="EpiAwarePackageTools.jl hex logo"}
 
 :::: {.columns}
 ::: {.column width="40%"}

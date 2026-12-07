@@ -64,6 +64,9 @@ read 6 December 2026
 
 ## Porting our models into CDC's PyRenew
 
+![](figures/logo-epinowcast.png){.absolute top="-20" right="0" width="110"
+fig-alt="epinowcast hex logo"}
+
 <!-- CHECK: "something like our Julia model" is Sam's wording. The first
 PyRenew code came in as "Sync the PyRenew model code from the prototype"
 (27 October); where the prototype lived is not in this repo. -->
@@ -110,6 +113,9 @@ checked against R fixtures."}
 ::::
 
 ## Porting a baseline nowcast from R to Python
+
+![](figures/logo-baselinenowcast.png){.absolute top="-20" right="0" width="110"
+fig-alt="baselinenowcast hex logo"}
 
 <!-- CHECK: which model drew docs/assets/example-submission-nowcast.png
 (copied as figures/bdbv-porting-submission.png). Alt text says "a
