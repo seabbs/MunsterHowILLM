@@ -181,9 +181,13 @@ recent maximum (#895, 24 Nov), then plausibility made warn-only (#1024,
 :::: {.cbox .slate}
 **The noise model**
 
-- The first predicted fewer cases than already reported. I chose new
-  reports minus removals, each sized from the data
-- No filling in or smoothing of the data, and no dropped releases
+- Reported counts can go up or down between data releases
+- The first noise model could predict fewer cases than were already
+  reported
+- I chose new reports minus removed reports, with the size of each
+  estimated from the data
+- We use every data release as published, with no smoothing or filling
+  in
 ::::
 :::: {.cbox .brick}
 **The checks before submitting**
