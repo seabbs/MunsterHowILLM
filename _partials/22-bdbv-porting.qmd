@@ -173,10 +173,12 @@ recent maximum (#895, 24 Nov), then plausibility made warn-only (#1024,
 ::: {.column width="45%"}
 ::::: {.stack-grid}
 :::: {.cbox .teal}
-**The models**
+**Choices I made about the models**
 
-- A simple fallback: a baseline nowcast with a random walk forward
-- Nowcast the latest week too, and size the walk from every week
+- Add a simple fallback: a baseline nowcast, then a random walk forward
+- Nowcast the most recent week too, rather than leaving it out
+- Set how much the random walk can vary from all past weeks, not only
+  recent ones
 ::::
 :::: {.cbox .slate}
 **The noise model**
